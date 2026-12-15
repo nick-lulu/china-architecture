@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCM Charley Team · China Architecture & Data Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAFAFB;
+      --surface: #FFFFFF;
+      --surface-muted: #F4F5F7;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --text: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --lulu-red: #C8102E;
+      --lulu-red-soft: #FDF2F4;
+      --lulu-red-border: #F5C2CA;
+      --omni: #C8102E;
+      --omni-bg: #FDF2F4;
+      --sc: #0F766E;
+      --sc-bg: #F0FDFA;
+      --product: #1D4ED8;
+      --product-bg: #EFF6FF;
+      --corp: #6D28D9;
+      --corp-bg: #F5F3FF;
+      --ops: #B45309;
+      --ops-bg: #FFFBEB;
+      --ext: #374151;
+      --ext-bg: #F3F4F6;
+      --radius: 12px;
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 4px 16px rgba(17, 24, 39, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--lulu-red);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover { color: var(--text); }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 28px 64px;
+    }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .kpi-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Tab Panels */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover { border-color: var(--border-strong); color: var(--text); }
+
+    .filter-pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--lulu-red);
+      box-shadow: 0 0 0 3px var(--lulu-red-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    /* System Map Layout */
+    .map-workspace {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .map-canvas {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .map-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .domain-lane {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: var(--bg);
+    }
+
+    .domain-lane:last-child { margin-bottom: 0; }
+
+    .lane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .lane-title {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lane-owner {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .node-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sys-node {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      min-width: 145px;
+      max-width: 240px;
+      position: relative;
+    }
+
+    .sys-node:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sys-node.selected {
+      border-color: var(--lulu-red);
+      background: var(--lulu-red-soft);
+      box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.15);
+    }
+
+    .sys-node.upstream {
+      border-color: #2563EB;
+      background: #EFF6FF;
+    }
+
+    .sys-node.downstream {
+      border-color: #059669;
+      background: #ECFDF5;
+    }
+
+    .sys-node.dimmed {
+      opacity: 0.35;
+    }
+
+    .sys-node-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .sys-node-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rel-badge {
+      position: absolute;
+      top: -7px;
+      right: 8px;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .rel-badge.up { background: #2563EB; color: #fff; }
+    .rel-badge.down { background: #059669; color: #fff; }
+    .rel-badge.sel { background: var(--lulu-red); color: #fff; }
+
+    /* Inspector Panel */
+    .inspector {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .inspector-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .inspector h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .inspector-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .inspector-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      background: var(--surface-muted);
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .meta-k { color: var(--text-muted); font-size: 11px; }
+    .meta-v { font-weight: 600; color: var(--text); }
+
+    .conn-section { margin-top: 14px; }
+    .conn-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .conn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .conn-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      background: var(--bg);
+      transition: all 0.12s ease;
+    }
+
+    .conn-item:hover { border-color: var(--lulu-red); background: var(--surface); }
+    .conn-item-head { font-weight: 700; color: var(--text); display: flex; justify-content: space-between; }
+    .conn-item-note { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+    /* Data Flows Tab */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .flow-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .flow-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .flow-btn:hover { border-color: var(--border-strong); }
+
+    .flow-btn.active {
+      border-color: var(--lulu-red);
+      background: var(--lulu-red-soft);
+    }
+
+    .flow-btn-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--lulu-red);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .flow-btn-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 2px 0;
+    }
+
+    .flow-btn-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .flow-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-steps {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .flow-step {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--text);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-route {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .step-route .arrow { color: var(--lulu-red); margin: 0 6px; }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .step-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .step-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    /* Org Tab */
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .org-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .org-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .org-domain { font-size: 15px; font-weight: 700; }
+    .org-owner { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+    .org-members {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .member-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+    }
+
+    .member-role { color: var(--text-muted); font-size: 11.5px; }
+
+    /* Matrix Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--surface-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #FAFAFB; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .map-workspace, .flow-grid { grid-template-columns: 1fr; }
+      .inspector { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">Ω</div>
+        <div>
+          <div class="brand-title">SCM Charley Team · China Architecture &amp; Data Flow</div>
+          <div class="brand-sub">Source: <span class="mono">china architecture.mp4</span> (Jacky Zhong) · Org, Systems &amp; Cross-Team Integration Map</div>
+        </div>
+      </div>
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="map">System Map</button>
+        <button class="nav-tab" data-tab="flows">6 Core Data Flows</button>
+        <button class="nav-tab" data-tab="org">Org &amp; Ownership</button>
+        <button class="nav-tab" data-tab="matrix">App Matrix</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Strip -->
+    <section class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-label">Charley Domains</div>
+        <div class="kpi-value">5</div>
+        <div class="kpi-note">Omni · Supply Chain · Product · Corp · Ops</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Core Systems Mapped</div>
+        <div class="kpi-value" id="kpi-systems">38</div>
+        <div class="kpi-note">Charley + Digital / Retail / Global / 3P</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Integration Links</div>
+        <div class="kpi-value" id="kpi-links">54</div>
+        <div class="kpi-note">Click any system to trace upstream/downstream</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Architecture Gate</div>
+        <div class="kpi-value">Deng → Du</div>
+        <div class="kpi-note">Yuzong Deng (Omni) → David Du (CN Arch)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Data &amp; BI Rule</div>
+        <div class="kpi-value">Data Lake</div>
+        <div class="kpi-note">Azure Databricks → Guanyuan BI (No Prod DB query)</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: SYSTEM MAP -->
+    <section id="tab-map" class="tab-panel active">
+      <div class="toolbar">
+        <div class="pill-group" id="domain-filters">
+          <button class="filter-pill active" data-domain="all">All Domains</button>
+          <button class="filter-pill" data-domain="omni"><span class="dot" style="background:var(--omni)"></span>Omni (Alice)</button>
+          <button class="filter-pill" data-domain="sc"><span class="dot" style="background:var(--sc)"></span>Supply Chain / MDM (Aki)</button>
+          <button class="filter-pill" data-domain="product"><span class="dot" style="background:var(--product)"></span>Product / MP&amp;A (Min)</button>
+          <button class="filter-pill" data-domain="corp"><span class="dot" style="background:var(--corp)"></span>Corp (Lina)</button>
+          <button class="filter-pill" data-domain="external"><span class="dot" style="background:var(--ext)"></span>Cross-Team / Global / 3P</button>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="map-search" placeholder="Filter systems (e.g. OFP, OMS, WMS, SSSE)..." />
+        </div>
+      </div>
+
+      <div class="map-workspace">
+        <div class="map-canvas">
+          <div class="map-hint">
+            <span>Click any system card to highlight <strong style="color:#2563EB">Upstream Inputs</strong> and <strong style="color:#059669">Downstream Outputs</strong>.</span>
+            <button id="clear-selection" style="border:1px solid var(--border);background:#fff;padding:4px 10px;border-radius:6px;font-size:11.5px;cursor:pointer;">Reset Highlight</button>
+          </div>
+          <div id="lanes-container"></div>
+        </div>
+
+        <aside class="inspector" id="inspector">
+          <div class="inspector-tag" style="background:var(--lulu-red-soft);color:var(--lulu-red);">System Inspector</div>
+          <h3 id="ins-title">Select a System</h3>
+          <p class="inspector-desc" id="ins-desc">Click any node in the architecture map to inspect its owner, domain, upstream data sources, downstream consumers, and operational notes.</p>
+          <div class="inspector-meta" id="ins-meta" style="display:none;">
+            <div><div class="meta-k">Domain</div><div class="meta-v" id="ins-domain">-</div></div>
+            <div><div class="meta-k">Owner / Lead</div><div class="meta-v" id="ins-owner">-</div></div>
+            <div><div class="meta-k">Hosting / Type</div><div class="meta-v" id="ins-type">-</div></div>
+            <div><div class="meta-k">Team</div><div class="meta-v" id="ins-team">-</div></div>
+          </div>
+          <div class="conn-section" id="ins-up-wrap" style="display:none;">
+            <div class="conn-title">Upstream Inputs (← From)</div>
+            <div class="conn-list" id="ins-up"></div>
+          </div>
+          <div class="conn-section" id="ins-down-wrap" style="display:none;">
+            <div class="conn-title">Downstream Outputs (→ To)</div>
+            <div class="conn-list" id="ins-down"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: 6 CORE DATA FLOWS -->
+    <section id="tab-flows" class="tab-panel">
+      <div class="flow-grid">
+        <div class="flow-menu" id="flow-menu"></div>
+        <div class="flow-detail" id="flow-detail"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ORG & OWNERSHIP -->
+    <section id="tab-org" class="tab-panel">
+      <h2 style="font-size:18px;margin-bottom:14px;">Charley Team · 5 Functional Domains (Under John Zhang)</h2>
+      <div class="org-grid" id="charley-org-grid"></div>
+
+      <h2 style="font-size:18px;margin:26px 0 14px;">Key Cross-Team Counterparts &amp; Governance</h2>
+      <div class="org-grid" id="peer-org-grid"></div>
+    </section>
+
+    <!-- TAB 4: APP MATRIX -->
+    <section id="tab-matrix" class="tab-panel">
+      <div class="toolbar">
+        <div style="font-size:13px;color:var(--text-secondary);">Complete inventory of Charley Team applications and external integration endpoints.</div>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="matrix-search" placeholder="Search by app, owner, upstream, or note..." />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>System / Application</th>
+              <th>Domain</th>
+              <th>Owner / Team</th>
+              <th>Upstream Inputs</th>
+              <th>Downstream Outputs</th>
+              <th>Architecture &amp; Business Notes</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SYSTEMS = [
+      // OMNI DOMAIN (Alice Lang)
+      { id: 'ofp', name: 'Omni Fulfillment Platform (OFP)', short: '4 Core Modules · Omni Hub', domain: 'omni', domainLabel: 'Omni (Alice Lang)', owner: 'Alice Lang / Yuzong Deng / Kimi Zou', team: 'Charley · Omni', type: 'Core Platform (CN)', desc: 'Central China omni fulfillment hub with 4 core modules: Inventory Mgmt, Fulfillment Order Mgmt, Return Order Mgmt, and Fulfillment & Return Routing.' },
+      { id: 'omni-portal', name: 'Omni Portal', short: 'Ship-from-Store UI', domain: 'omni', domainLabel: 'Omni (Alice Lang)', owner: 'Shuai Li / Alice Lang', team: 'Charley · Omni', type: 'Store Web Portal', desc: 'Store-facing fulfillment portal for Ship-from-Store (SFS) picking, packing, waybill printing, and store return handling.' },
+      { id: 'omni-op-portal', name: 'Omni Operation Portal', short: 'Config, Routing & Blacklists', domain: 'omni', domainLabel: 'Omni (Alice Lang)', owner: 'Alice Lang / Ops & Business', team: 'Charley · Omni', type: 'Admin Config Portal', desc: 'Controls store operating hours, promo switches, SKU blacklists, fulfillment/return routing rules, and operational overrides for OFP.' },
+      { id: 'iss', name: 'ISS (Integration Shared Service)', short: 'WMS & 3P Integration Bus', domain: 'omni', domainLabel: 'Omni (Alice Lang)', owner: 'Yue Wu (TL) / Danyang Liu (BA)', team: 'Charley · Omni', type: 'Integration Middleware', desc: 'Integration Shared Service connecting OFP with 3P WMS Proxy / DC Integration (Kunshan, Guangzhou, Wuhan) and logistics gateways.' },
+      { id: 'transport-portal', name: 'Transportation Portal', short: 'To-B ETA / ATA Tracking', domain: 'omni', domainLabel: 'Omni (Alice Lang)', owner: 'Alice Lang / Omni Team', team: 'Charley · Omni', type: 'Logistics Portal', desc: 'Tracks To-B shipments (DC-to-Store, store transfers) including Estimated Time of Arrival (ETA) and Actual Time of Arrival (ATA).' },
+      { id: 'sample-hub', name: 'Sample Hub Inventory Mgmt', short: 'Cainiao Sample Warehouse', domain: 'omni', domainLabel: 'Omni (Alice Lang)', owner: 'Alice Lang / Omni Team', team: 'Charley · Omni', type: 'Inventory Module', desc: 'Manages sample inventory held in Cainiao warehouse, integrating with Digital Sample Portal for marketing/PR sample fulfillment.' },
+
+      // SUPPLY CHAIN / MDM DOMAIN (Aki Zhu)
+      { id: 'mdm', name: 'MDM (Master Data Mgmt)', short: 'Product, Store & Price Master', domain: 'sc', domainLabel: 'Supply Chain (Aki Zhu)', owner: 'Yao Yang (PM) / Zhihao Zhang (TL)', team: 'Charley · Supply Chain', type: 'Master Data Hub', desc: 'Central China Master Data Management hub ingesting Global PLM, CN DAM, and Global RMS to distribute clean SKU, store, and price master data.' },
+      { id: 'price-portal', name: 'Price Portal', short: 'Markdown & Hangtag Trigger', domain: 'sc', domainLabel: 'Supply Chain (Aki Zhu)', owner: 'Aki Zhu / Yao Yang', team: 'Charley · Supply Chain', type: 'Pricing Engine', desc: 'Manages future prices and markdowns; triggers WMS hangtag reprint workflows 2 weeks ahead of price effective dates.' },
+      { id: 'ssse', name: 'WOS Calculation Engine (<SSSE>)', short: '150%-200% Virtual Exposure', domain: 'sc', domainLabel: 'Supply Chain (Aki Zhu)', owner: 'Aki Zhu / Zhihao Zhang', team: 'Charley · Supply Chain', type: 'Calculation Engine', desc: 'Calculates Weeks of Supply (WOS) and safety stock buffers, enabling 150%-200% One Inventory virtual exposure to OMS/EC channels.' },
+      { id: 'capacity-engine', name: 'Store Omni Capacity Engine', short: 'Anaplan + WOS Retention', domain: 'sc', domainLabel: 'Supply Chain (Aki Zhu)', owner: 'Aki Zhu / Kevin Zhang', team: 'Charley · Supply Chain', type: 'Calculation Engine', desc: 'Combines Anaplan targets and WOS retention rules to cap each retail store’s daily Ship-from-Store fulfillment capacity.' },
+      { id: 'dc-priority', name: 'DC Priority Calculation Engine', short: 'P1/P2 & BOH/FOH Tags', domain: 'sc', domainLabel: 'Supply Chain (Aki Zhu)', owner: 'Aki Zhu / Zhihao Zhang', team: 'Charley · Supply Chain', type: 'Calculation Engine', desc: 'Computes P1/P2 shipping priority and Back-of-House (BOH) / Front-of-House (FOH) box tags for DC-to-store replenishment.' },
+
+      // PRODUCT / MP&A DOMAIN (Min Yang)
+      { id: 'preseason', name: 'Preseason Assortment Portal', short: '3-Quarter Buying & Split', domain: 'product', domainLabel: 'Product / MP&A (Min Yang)', owner: 'Min Yang / Anthony Huang', team: 'Charley · Product', type: 'Planning Portal', desc: 'Supports 3-quarter preseason buying plans and channel/store assortment splitting using Anaplan inputs.' },
+      { id: 'pullback', name: 'Pullback Portal', short: 'Seasonal Store Returns', domain: 'product', domainLabel: 'Product / MP&A (Min Yang)', owner: 'Min Yang / Fiona He', team: 'Charley · Product', type: 'Allocation Portal', desc: 'Coordinates seasonal pullback from retail stores back to DCs, outlets, or overseas channels.' },
+      { id: 'dc-to-store', name: 'DC to Store Portal', short: '3x/Week Transfer & Receiving', domain: 'product', domainLabel: 'Product / MP&A (Min Yang)', owner: 'Min Yang / Jie Lu', team: 'Charley · Product', type: 'Store Replenishment', desc: 'Manages store receiving and 3x/week DC-to-store transfer checks and discrepancy reconciliation.' },
+      { id: 'aps', name: 'APS (In-Season Rebalance)', short: 'Assortment & Replenishment', domain: 'product', domainLabel: 'Product / MP&A (Min Yang)', owner: 'Min Yang / Benny Li (TL)', team: 'Charley · Product', type: 'Planning System', desc: 'Handles in-season assortment allocation and inventory rebalancing across DCs and stores.' },
+      { id: 'inv-eff', name: 'Inventory Efficiency Tool', short: 'Stock Health Analytics', domain: 'product', domainLabel: 'Product / MP&A (Min Yang)', owner: 'Min Yang / Jessie Yan', team: 'Charley · Product', type: 'Analytics Tool', desc: 'Evaluates store and DC inventory efficiency, sell-through, and stock-to-sales alignment.' },
+      { id: 's2s', name: 'Store-to-Store Rebalance', short: 'Inter-Store Stock Transfer', domain: 'product', domainLabel: 'Product / MP&A (Min Yang)', owner: 'Min Yang / MP&A Team', team: 'Charley · Product', type: 'Allocation Tool', desc: 'Transfers slow-moving or fragmented sizes between retail stores to maximize full-price sell-through.' },
+
+      // CORP DOMAIN (Lina Qi)
+      { id: 'helios', name: 'Helios', short: 'Expense & T&E (Private Deploy)', domain: 'corp', domainLabel: 'Corp (Lina Qi)', owner: 'Lina Qi / Iris Jin', team: 'Charley · Corp', type: 'Private Deployment', desc: 'Enterprise expense & reimbursement platform (private China deployment) integrated with BestSign, Kingdee, and Finance.' },
+      { id: 'bestsign', name: 'BestSign (上上签)', short: 'E-Signature SaaS', domain: 'corp', domainLabel: 'Corp (Lina Qi)', owner: 'Lina Qi / Yujie Chai', team: 'Charley · Corp', type: 'SaaS', desc: 'Electronic contract signing SaaS integrated with Legal Hub and Helios.' },
+      { id: 'kingdee', name: 'Kingdee (金蝶)', short: 'China Finance / ERP SaaS', domain: 'corp', domainLabel: 'Corp (Lina Qi)', owner: 'Nina Ye / Iris Jin', team: 'Charley · Corp', type: 'SaaS ERP', desc: 'China statutory accounting and ERP system receiving expense/invoice feeds from Helios and financial adapters.' },
+      { id: 'legal-hub', name: 'Legal Hub', short: 'Contract & Legal Workflow', domain: 'corp', domainLabel: 'Corp (Lina Qi)', owner: 'Yujie Chai', team: 'Charley · Corp', type: 'Corp App', desc: 'Internal legal review and contract lifecycle portal connected to BestSign.' },
+      { id: 'asset-prot', name: 'Asset Protection Portal', short: 'LP & Shrinkage Tracking', domain: 'corp', domainLabel: 'Corp (Lina Qi)', owner: 'Jiang Shu / Qingquan Lin', team: 'Charley · Corp', type: 'Corp App', desc: 'Loss prevention, store audit, and shrinkage case management.' },
+      { id: 'rpa', name: 'RPA Automation', short: 'Global Anaplan Bridge', domain: 'corp', domainLabel: 'Corp (Lina Qi)', owner: 'Cindy Zhang / Iris Jin', team: 'Charley · Corp', type: 'RPA Bot', desc: 'Robotic Process Automation pulling data from Global Anaplan when direct APIs are unavailable, plus finance reconciliations.' },
+
+      // OPS & GOVERNANCE (Ryan Xu)
+      { id: 'ops-gov', name: 'Ops Handover & L1.5/L2', short: 'Ryan Xu Gatekeeping', domain: 'ops', domainLabel: 'Ops (Ryan Xu)', owner: 'Ryan Xu / Jenny / Jiarui Yang / Jacky Zhong', team: 'Charley · Ops', type: 'Operations & Runbook', desc: 'Mandatory Handover gatekeeper for all Charley projects; runs L1.5/L2 production support alongside DevOps.' },
+
+      // CROSS-TEAM: DIGITAL (James Chen)
+      { id: 'ec-channels', name: 'EC Channels', short: 'Tmall, JD, PDD, Douyin, WeChat, Web', domain: 'external', domainLabel: 'Digital (James Chen)', owner: 'James Chen', team: 'Digital', type: 'Sales Channels', desc: 'Includes Tmall, JD, PDD, Douyin, Red Book, WeChat Mini Store/Program, Official Web Site, and All Store Portal.' },
+      { id: 'oms', name: 'OMS (Order Mgmt System)', short: 'Payment Check & 2h Lock', domain: 'external', domainLabel: 'Digital (James Chen)', owner: 'James Chen', team: 'Digital', type: 'Core Digital System', desc: 'Validates payment, holds ~2-hour order lock window for cancellation/edits, then dispatches Fulfillment Orders via Adapter to OFP.' },
+      { id: 'sample-portal', name: 'Sample Portal', short: 'PR / Marketing Sample Req', domain: 'external', domainLabel: 'Digital (James Chen)', owner: 'James Chen', team: 'Digital', type: 'Digital Portal', desc: 'Internal portal for requesting marketing/PR samples, fulfilled via Charley Sample Hub Inventory Mgmt (Cainiao).' },
+
+      // CROSS-TEAM: RETAIL (Jany Li)
+      { id: 'xstore', name: 'Xstore (POS)', short: 'C/S Store POS + MyLulu', domain: 'external', domainLabel: 'Retail (Jany Li)', owner: 'Jany Li', team: 'Retail', type: 'Store Client/Server', desc: 'In-store Point of Sale (C/S architecture) paired with MyLulu clienteling app.' },
+      { id: 'xcenter', name: 'Xcenter', short: 'POS BFF Layer', domain: 'external', domainLabel: 'Retail (Jany Li)', owner: 'Jany Li', team: 'Retail', type: 'Retail Middleware', desc: 'Backend-for-Frontend (BFF) aggregating Xstore POS transactions and syncing with UCS.' },
+      { id: 'ucs', name: 'UCS (Unified Commerce Service)', short: 'Retail-to-Omni Bridge', domain: 'external', domainLabel: 'Retail (Jany Li)', owner: 'Jany Li', team: 'Retail', type: 'Retail Bridge', desc: 'Bridges Retail POS (Xcenter) to Engineering Order Hub and Charley OFP for store inventory & omnichannel orders.' },
+
+      // CROSS-TEAM: ENGINEERING D (Ian Wang) & DATA (Kano)
+      { id: 'order-hub', name: 'Order Hub', short: 'Retail & EC Poslog Bus', domain: 'external', domainLabel: 'Engineering D (Ian Wang)', owner: 'Eric Li / Ian Wang', team: 'Engineering D', type: 'Order Bus', desc: 'Enterprise order bus collecting Retail & EC order/poslog events and streaming them to Global RMS.' },
+      { id: 'datalake', name: 'Data Lake & Guanyuan BI', short: 'Azure Databricks · Mandatory BI', domain: 'external', domainLabel: 'Data Team (Kano)', owner: 'Kano', team: 'Data & Analytics', type: 'Azure Databricks', desc: 'Central analytics platform. Architecture rule: all reporting & BI dashboards must query Data Lake, never production DBs.' },
+      { id: 'devops-qa', name: 'DevOps & QA', short: 'AliCloud/Tencent · ServiceNow · SIT/TUAT', domain: 'external', domainLabel: 'Engineering D (Ian Wang)', owner: 'Linda / Guo Pengchao (DevOps) · Ken Chen (QA)', team: 'Engineering D', type: 'Infra & Quality', desc: 'Manages AliCloud/Tencent Cloud infra, ServiceNow ticketing, and SIT/TUAT/Performance testing gates.' },
+
+      // GLOBAL & 3P
+      { id: 'global-rms', name: 'Global RMS', short: 'Global Retail Mgmt (Azure)', domain: 'external', domainLabel: 'Global Systems', owner: 'Global Tech', team: 'Global Azure', type: 'Global Core ERP', desc: 'Global Retail Management System on Global Azure; system of record for global merchandising, poslog, and inventory.' },
+      { id: 'global-plm', name: 'Global PLM & CN DAM', short: 'Product Lifecycle & Assets', domain: 'external', domainLabel: 'Global Systems', owner: 'Global Tech', team: 'Global / CN', type: 'Product Source', desc: 'Global PLM provides style/SKU attributes; CN DAM provides localized product media assets into MDM.' },
+      { id: 'anaplan', name: 'Global Anaplan', short: 'Merchandise Financial Planning', domain: 'external', domainLabel: 'Global Systems', owner: 'Global Planning', team: 'Global SaaS', type: 'Planning SaaS', desc: 'Global planning platform feeding preseason targets and capacity inputs to MP&A portals, Capacity Engine, and RPA.' },
+      { id: 'id-cloud', name: 'iD Cloud (RFID)', short: 'Global Azure Store RFID', domain: 'external', domainLabel: 'Global Systems', owner: 'Global / Omni', team: 'Global Azure', type: 'RFID Platform', desc: 'Global Azure RFID inventory accuracy platform syncing store cycle counts into OFP Inventory Mgmt.' },
+      { id: 'wms', name: '3P WMS (SF / DHL)', short: 'Kunshan · Guangzhou · Wuhan', domain: 'external', domainLabel: '3P Logistics', owner: '3P DC Vendors (via ISS)', team: '3P Warehousing', type: '3P WMS', desc: 'Third-party warehouse management systems (SF, DHL) in Kunshan, Guangzhou, and Wuhan connected via ISS + WMS Proxy.' },
+      { id: 'cloud-print', name: 'Cloud Printing Platform', short: 'Encrypted printData Compliance', domain: 'external', domainLabel: '3P Logistics', owner: 'Logistics Shared Service', team: '3P Compliance', type: 'Encrypted Print', desc: 'Encrypts customer PII into printData tokens (Qinglong, SF Express Butler, PDD, Cainiao, Byte) before printing waybills for LSPs.' },
+      { id: 'lsp', name: 'LSP Carriers', short: 'SF · JD · EMS · DBS · RB', domain: 'external', domainLabel: '3P Logistics', owner: '3P Carriers', team: 'Logistics', type: 'Carriers', desc: 'Last-mile and To-B carriers (SF, JD, EMS, DBS, RB) connected via Logistics Shared Service (Gateway to C / to B & Smart Routing).' },
+      { id: 'fin-adapter', name: 'Financial Adapters / GL Portal', short: 'GL Code Mapping (TBD)', domain: 'external', domainLabel: 'Finance / Corp', owner: 'Corp / Finance', team: 'Cross-Team', type: 'Adapter (Planned)', desc: 'Standardizes financial postings and GL Code Mapping between operational order/ERP flows and Kingdee / Data Lake.' }
+    ];
+
+    const LINKS = [
+      // EC & Order Flow
+      { from: 'ec-channels', to: 'oms', note: 'Customer orders & cancellations' },
+      { from: 'oms', to: 'ofp', note: 'Fulfillment Order after payment check & ~2h lock window (via Adapter)' },
+      { from: 'ofp', to: 'oms', note: 'Fulfillment status, tracking & return updates' },
+      { from: 'omni-op-portal', to: 'ofp', note: 'Store hours, promo switches, SKU blacklists & routing rules' },
+      { from: 'ofp', to: 'omni-portal', note: 'Ship-from-Store (SFS) & store return tasks' },
+      { from: 'ofp', to: 'iss', note: 'DC fulfillment & return instructions' },
+      { from: 'iss', to: 'wms', note: 'WMS Proxy / DC Integration (Kunshan, Guangzhou, Wuhan)' },
+      { from: 'wms', to: 'iss', note: 'Pick/pack/ship confirmations & DC inventory sync' },
+      { from: 'iss', to: 'ofp', note: 'Normalized WMS inventory & shipment events' },
+      { from: 'ofp', to: 'cloud-print', note: 'Waybill request via Logistics Shared Service' },
+      { from: 'omni-portal', to: 'cloud-print', note: 'Store SFS encrypted printData waybill' },
+      { from: 'wms', to: 'cloud-print', note: 'DC encrypted printData waybill' },
+      { from: 'cloud-print', to: 'lsp', note: 'Encrypted waybill dispatch (SF, JD, EMS, DBS, RB)' },
+      { from: 'sample-portal', to: 'sample-hub', note: 'PR/Marketing sample fulfillment orders' },
+      { from: 'sample-hub', to: 'iss', note: 'Cainiao sample warehouse inventory & dispatch' },
+
+      // Retail POS & Order Hub
+      { from: 'xstore', to: 'xcenter', note: 'POS transactions (C/S)' },
+      { from: 'xcenter', to: 'ucs', note: 'Store sales & inventory events' },
+      { from: 'ucs', to: 'order-hub', note: 'Retail order / poslog stream' },
+      { from: 'ucs', to: 'ofp', note: 'Store inventory & omnichannel status' },
+      { from: 'oms', to: 'order-hub', note: 'EC order / poslog stream' },
+      { from: 'order-hub', to: 'global-rms', note: 'Consolidated China Retail & EC poslog' },
+
+      // Inventory & Engines
+      { from: 'id-cloud', to: 'ofp', note: 'Global Azure RFID store stock counts' },
+      { from: 'ofp', to: 'ssse', note: 'Real-time DC & store stock snapshot' },
+      { from: 'ssse', to: 'oms', note: '150%-200% One Inventory virtual exposure + safety buffer' },
+      { from: 'oms', to: 'ec-channels', note: 'Available-to-Promise (ATP) channel inventory' },
+      { from: 'anaplan', to: 'capacity-engine', note: 'Store sales & capacity targets' },
+      { from: 'ssse', to: 'capacity-engine', note: 'WOS retention rules' },
+      { from: 'capacity-engine', to: 'ofp', note: 'Daily Ship-from-Store capacity caps' },
+      { from: 'dc-priority', to: 'wms', note: 'P1/P2 priority & BOH/FOH box tags' },
+
+      // MDM, Pricing & MP&A
+      { from: 'global-plm', to: 'mdm', note: 'Global style, color, size & product attributes' },
+      { from: 'global-rms', to: 'mdm', note: 'Global SKU, store & cost master' },
+      { from: 'mdm', to: 'ofp', note: 'Clean China SKU & store master' },
+      { from: 'mdm', to: 'oms', note: 'Channel SKU & product master' },
+      { from: 'mdm', to: 'price-portal', note: 'SKU & store hierarchy' },
+      { from: 'price-portal', to: 'wms', note: 'Triggers hangtag reprint 2 weeks ahead of markdown' },
+      { from: 'price-portal', to: 'xcenter', note: 'Store POS markdown & promo pricing' },
+      { from: 'anaplan', to: 'preseason', note: '3-quarter preseason buying targets' },
+      { from: 'preseason', to: 'aps', note: 'Channel/store assortment splits' },
+      { from: 'aps', to: 'dc-to-store', note: 'In-season replenishment & 3x/week DC transfer plan' },
+      { from: 'dc-to-store', to: 'transport-portal', note: 'To-B shipment ETA/ATA tracking' },
+      { from: 'dc-to-store', to: 'wms', note: 'DC outbound allocation to stores' },
+      { from: 'pullback', to: 'ofp', note: 'Seasonal store return-to-DC/outlet orders' },
+      { from: 's2s', to: 'ofp', note: 'Store-to-Store rebalance transfer orders' },
+      { from: 'inv-eff', to: 'aps', note: 'Sell-through & stock health insights' },
+
+      // Corp, Data Lake & Ops
+      { from: 'legal-hub', to: 'bestsign', note: 'Contract e-signature workflow' },
+      { from: 'helios', to: 'bestsign', note: 'Expense / vendor e-sign' },
+      { from: 'helios', to: 'kingdee', note: 'Expense vouchers & reimbursement postings' },
+      { from: 'fin-adapter', to: 'kingdee', note: 'GL Code Mapping & order accounting' },
+      { from: 'anaplan', to: 'rpa', note: 'Automated data extraction when API unavailable' },
+      { from: 'rpa', to: 'kingdee', note: 'Finance & planning reconciliation feeds' },
+      { from: 'ofp', to: 'datalake', note: 'Fulfillment, inventory & return telemetry' },
+      { from: 'oms', to: 'datalake', note: 'EC order & customer telemetry' },
+      { from: 'order-hub', to: 'datalake', note: 'Consolidated poslog' },
+      { from: 'mdm', to: 'datalake', note: 'Master data dimensions' },
+      { from: 'ops-gov', to: 'ofp', note: 'Handover gate & L1.5/L2 incident ops' },
+      { from: 'devops-qa', to: 'ofp', note: 'AliCloud/Tencent infra, ServiceNow, SIT/TUAT' }
+    ];
+
+    const FLOWS = [
+      {
+        id: 'ec-fulfillment',
+        num: 'Flow 01',
+        title: 'E-Commerce Order & Fulfillment',
+        sub: 'EC Channels → OMS → OFP → WMS / Store → Cloud Print → LSP',
+        summary: 'End-to-end omnichannel order lifecycle from consumer checkout on Tmall/JD/Douyin/WeChat to warehouse or Ship-from-Store dispatch with encrypted waybills.',
+        steps: [
+          { route: 'EC Channels → OMS', desc: 'Consumer places order on Tmall, JD, PDD, Douyin, Red Book, WeChat Mini Store/Program, or Web Site. OMS validates payment and holds a ~2-hour lock window for buyer cancellations/edits.', tags: ['James Chen (Digital)', '2h Lock Window'] },
+          { route: 'OMS → Adapter → OFP (Fulfillment Order Mgmt)', desc: 'After lock expiry, OMS sends a Fulfillment Order via Adapter to Charley’s OFP.', tags: ['OFP Core', 'Adapter'] },
+          { route: 'Omni Operation Portal → OFP (Routing)', desc: 'OFP evaluates store hours, promo switches, SKU blacklists, and routing rules configured in Omni Operation Portal to decide DC vs. Ship-from-Store.', tags: ['Alice Lang (Omni)', 'Smart Routing'] },
+          { route: 'OFP → ISS → 3P WMS (or Omni Portal for SFS)', desc: 'DC orders route through ISS + WMS Proxy to Kunshan/Guangzhou/Wuhan WMS (SF/DHL). Store orders route to Omni Portal for store staff picking.', tags: ['Yue Wu (ISS)', 'Shuai Li (Omni Portal)'] },
+          { route: 'WMS / Omni Portal → Cloud Printing → LSP', desc: 'For privacy compliance, customer PII is encrypted into printData via Cloud Printing Platform (Qinglong, SF Butler, PDD, Cainiao, Byte) before handoff to SF, JD, EMS, DBS, or RB.', tags: ['Cloud Printing', 'Privacy Compliance'] }
+        ]
+      },
+      {
+        id: 'retail-pos',
+        num: 'Flow 02',
+        title: 'Retail POS & Global Poslog Bus',
+        sub: 'Xstore → Xcenter → UCS → Order Hub → Global RMS',
+        summary: 'How brick-and-mortar store sales and omnichannel store inventory bridge from Jany Li’s Retail stack through Ian Wang’s Order Hub into Global RMS.',
+        steps: [
+          { route: 'Xstore (POS) & MyLulu → Xcenter', desc: 'In-store POS (Client/Server architecture) and MyLulu clienteling send store transactions to Xcenter (POS BFF).', tags: ['Jany Li (Retail)', 'C/S Architecture'] },
+          { route: 'Xcenter → UCS (Unified Commerce Service)', desc: 'UCS normalizes retail transactions and acts as the bridge between Retail and Omni/Order Hub.', tags: ['Retail-Omni Bridge'] },
+          { route: 'UCS + OMS → Order Hub → Global RMS', desc: 'Engineering D’s Order Hub (Eric Li) acts as the enterprise order bus, consolidating Retail and EC poslog and streaming to Global RMS on Global Azure.', tags: ['Eric Li / Ian Wang', 'Global Azure'] },
+          { route: 'iD Cloud (RFID) + UCS → OFP Inventory Mgmt', desc: 'Store RFID cycle counts (iD Cloud) and POS sales continuously update OFP’s store-level inventory.', tags: ['RFID', 'Real-Time Stock'] }
+        ]
+      },
+      {
+        id: 'one-inventory',
+        num: 'Flow 03',
+        title: 'One Inventory & WOS Virtual Exposure',
+        sub: 'WMS / iD Cloud → OFP → WOS Engine (<SSSE>) → OMS → EC',
+        summary: 'How Aki Zhu’s calculation engines turn physical DC + Store stock into safe, high-availability virtual inventory across all EC channels.',
+        steps: [
+          { route: '3P WMS + iD Cloud → OFP Inventory Mgmt', desc: 'Physical stock from Kunshan/Guangzhou/Wuhan DCs and RFID-tracked retail stores aggregates in OFP.', tags: ['OFP Inventory'] },
+          { route: 'OFP → WOS Calculation Engine (<SSSE>)', desc: 'SSSE computes Weeks of Supply (WOS) and safety stock buffers, generating 150%–200% One Inventory virtual exposure.', tags: ['Aki Zhu / Zhihao Zhang', '150%-200% Exposure'] },
+          { route: 'Anaplan + SSSE → Store Omni Capacity Engine', desc: 'Capacity Engine applies Anaplan targets and WOS retention rules so stores never oversell or starve walk-in shoppers.', tags: ['Capacity Protection'] },
+          { route: 'SSSE → OMS → EC Channels', desc: 'OMS publishes channel-specific Available-to-Promise (ATP) quantities to Tmall, JD, Douyin, WeChat, and Web.', tags: ['ATP Sync'] }
+        ]
+      },
+      {
+        id: 'sc-mpa',
+        num: 'Flow 04',
+        title: 'MDM, Pricing & MP&A Merchandising',
+        sub: 'PLM/RMS → MDM → Price Portal / Preseason / APS / DC-to-Store',
+        summary: 'Master data governance, 2-week advance hangtag reprinting, and end-to-end merchandise planning from 3-quarter preseason buying to seasonal pullback.',
+        steps: [
+          { route: 'Global PLM + CN DAM + Global RMS → MDM', desc: 'MDM ingests global product, media, and store/SKU master data and distributes golden records to OFP, OMS, and Pricing.', tags: ['Yao Yang (MDM)', 'Golden Record'] },
+          { route: 'MDM → Price Portal → WMS (2 Weeks Ahead)', desc: 'Price Portal schedules future markdowns and automatically triggers WMS hangtag reprint jobs 2 weeks prior to effective date.', tags: ['Price Portal', '2-Week Lead Time'] },
+          { route: 'Anaplan → Preseason Assortment → APS', desc: 'Min Yang’s MP&A portals convert 3-quarter preseason buying into channel splits and in-season APS rebalancing.', tags: ['Min Yang (MP&A)', 'Anthony Huang'] },
+          { route: 'APS / DC Priority → DC to Store Portal → Transportation Portal', desc: 'DC Priority Engine assigns P1/P2 and BOH/FOH box tags; DC-to-Store manages 3x/week transfers; Transportation Portal tracks To-B ETA/ATA.', tags: ['3x/Week Transfer', 'ETA/ATA'] },
+          { route: 'Pullback Portal & Store-to-Store → OFP', desc: 'Seasonal pullbacks (to DC/outlets/overseas) and inter-store rebalances execute as controlled transfer orders in OFP.', tags: ['Pullback', 'S2S Rebalance'] }
+        ]
+      },
+      {
+        id: 'corp-finance',
+        num: 'Flow 05',
+        title: 'Corp, Legal, Finance & RPA',
+        sub: 'Legal Hub / Helios → BestSign → Kingdee · RPA → Anaplan',
+        summary: 'Lina Qi’s corporate systems supporting China statutory compliance, e-signatures, expense management, and automated planning/finance bridges.',
+        steps: [
+          { route: 'Legal Hub & Helios → BestSign (上上签)', desc: 'Contracts and vendor/expense approvals route to BestSign SaaS for legally binding Chinese e-signatures.', tags: ['Yujie Chai', 'SaaS'] },
+          { route: 'Helios (Private Deploy) → Kingdee (SaaS)', desc: 'Employee T&E and expense vouchers flow from private-deployed Helios into Kingdee ERP for statutory accounting.', tags: ['Iris Jin', 'Private + SaaS'] },
+          { route: 'Global Anaplan → RPA → Finance / Planning', desc: 'When Global Anaplan lacks direct APIs, Cindy Zhang’s RPA bots extract planning data automatically.', tags: ['Cindy Zhang (RPA)'] },
+          { route: 'Financial Adapters / GL Code Mapping Portal (TBD) → Kingdee', desc: 'Planned adapter layer to standardize GL code mapping across operational order events and China finance.', tags: ['Planned', 'GL Mapping'] }
+        ]
+      },
+      {
+        id: 'data-ops',
+        num: 'Flow 06',
+        title: 'Data Lake Governance & Ops Handover',
+        sub: 'All Prod Systems → Azure Databricks → Guanyuan BI · Ryan Xu Ops',
+        summary: 'Strict separation between operational OLTP systems and BI analytics, plus mandatory QA/DevOps/Ops handover gates.',
+        steps: [
+          { route: 'OFP / OMS / Order Hub / MDM → Data Lake (Azure Databricks)', desc: 'All operational systems stream data into Kano’s Data Lake. Direct BI queries against production databases are strictly prohibited.', tags: ['Kano (Data)', 'No Prod DB Query'] },
+          { route: 'Data Lake → Guanyuan BI', desc: 'Business dashboards and executive reporting run on Guanyuan BI powered by curated Data Lake tables.', tags: ['Guanyuan BI'] },
+          { route: 'DevOps (AliCloud/Tencent) + QA (Ken Chen) → Ryan Xu Ops', desc: 'Every project passes Yuzong Deng → David Du architecture review, QA SIT/TUAT/Perf gates, and Ryan Xu’s Handover gate before L1.5/L2 production support.', tags: ['Yuzong Deng → David Du', 'Ryan Xu Ops'] }
+        ]
+      }
+    ];
+
+    const CHARLEY_ORG = [
+      {
+        domain: 'Omni Domain', owner: 'Alice Lang (Domain Owner)', color: 'var(--omni)', bg: 'var(--omni-bg)',
+        members: [
+          ['Yuzong Deng', 'Omni Arch (Pre-David Du Gate)'],
+          ['Zhanggong Xie', 'Omni Arch'],
+          ['Kimi Zou', 'Omni / Return PM'],
+          ['Shuai Li', 'Omni Portal / OFS'],
+          ['Yue Wu / Danyang Liu', 'ISS TL / ISS BA'],
+          ['Muheng Xue / Ning Hao', 'Omni BAs'],
+          ['Ning Jing / Xueyuan Xu', 'Omni PMs'],
+          ['Yunxuan Fang / Zhu Jin', 'Omni Team']
+        ]
+      },
+      {
+        domain: 'Supply Chain / MDM', owner: 'Aki Zhu (Domain Owner)', color: 'var(--sc)', bg: 'var(--sc-bg)',
+        members: [
+          ['Yao Yang', 'MDM PM'],
+          ['Zhihao Zhang', 'MDM / Calculation Engine TL'],
+          ['Kevin Zhang', 'BA / P&C'],
+          ['Tingwei Gu', 'Data Visibility'],
+          ['Leona Liu', 'BA']
+        ]
+      },
+      {
+        domain: 'Product / MP&A', owner: 'Min Yang (Portfolio Manager)', color: 'var(--product)', bg: 'var(--product-bg)',
+        members: [
+          ['Zhong Yu', 'Scrum Master'],
+          ['Anthony Huang', 'MP&A PM'],
+          ['Benny Li', 'Tech Lead'],
+          ['Fiona He / Jie Lu', 'BAs'],
+          ['Jessie Yan', 'Ops'],
+          ['Leah Li', 'Product Team']
+        ]
+      },
+      {
+        domain: 'Corp Domain', owner: 'Lina Qi / Bingbing (Domain Owner)', color: 'var(--corp)', bg: 'var(--corp-bg)',
+        members: [
+          ['Jiang Shu / Qingquan Lin', 'AP PM / F&C BA'],
+          ['Yujie Chai', 'Legal Hub PM'],
+          ['Nina Ye', 'TA / Kingdee PM'],
+          ['Iris Jin', 'Finance PM'],
+          ['Cindy Zhang', 'RPA Automation'],
+          ['Hongyu Wang', 'Corp Ops']
+        ]
+      },
+      {
+        domain: 'Ops & Handover', owner: 'Ryan Xu (Ops Lead)', color: 'var(--ops)', bg: 'var(--ops-bg)',
+        members: [
+          ['Jenny', 'Ops PM'],
+          ['Jiarui Yang', 'Ops Arch'],
+          ['Lucy', 'L1.5 Support'],
+          ['Ruby Yang', 'Corp BA / L1.5'],
+          ['Jacky Zhong', 'Ops BA']
+        ]
+      }
+    ];
+
+    const PEER_ORG = [
+      { domain: 'Digital', owner: 'James Chen', color: 'var(--ext)', bg: 'var(--ext-bg)', members: [['EC Channels', 'Tmall, JD, PDD, Douyin, Red Book, WeChat, Web'], ['OMS & Sample Portal', 'Order lock, payment check, CRM']] },
+      { domain: 'Retail', owner: 'Jany Li', color: 'var(--ext)', bg: 'var(--ext-bg)', members: [['Xstore & MyLulu', 'Store POS (C/S) & Clienteling'], ['Xcenter & UCS', 'POS BFF & Retail-Omni Bridge']] },
+      { domain: 'Engineering D', owner: 'Ian Wang', color: 'var(--ext)', bg: 'var(--ext-bg)', members: [['Eric Li', 'Order Hub (Retail/EC Poslog Bus)'], ['Linda / Guo Pengchao', 'DevOps (AliCloud, Tencent, ServiceNow)'], ['Ken Chen', 'QA (SIT, TUAT, Performance)']] },
+      { domain: 'Data / Arch / PMO', owner: 'Cross-Team Leads', color: 'var(--ext)', bg: 'var(--ext-bg)', members: [['Kano', 'Data Lake / Azure Databricks / Guanyuan BI'], ['David Du', 'China Chief Architect'], ['Roberta Cheng', 'PMO / EHC']] }
+    ];
+
+    const LANE_CONFIG = [
+      { key: 'omni', title: 'Omni Domain · Alice Lang', owner: 'OFP · Omni Portal · ISS · Transport', color: 'var(--omni)' },
+      { key: 'sc', title: 'Supply Chain & MDM · Aki Zhu', owner: 'MDM · Price Portal · SSSE · Capacity · DC Priority', color: 'var(--sc)' },
+      { key: 'product', title: 'Product / MP&A · Min Yang', owner: 'Preseason · APS · DC to Store · Pullback · S2S', color: 'var(--product)' },
+      { key: 'corp', title: 'Corp Domain · Lina Qi', owner: 'Helios · BestSign · Kingdee · Legal Hub · RPA', color: 'var(--corp)' },
+      { key: 'ops', title: 'Ops Governance · Ryan Xu', owner: 'Handover Gate · L1.5 / L2 Production Support', color: 'var(--ops)' },
+      { key: 'external', title: 'Cross-Team, Global & 3P Ecosystem', owner: 'Digital · Retail · Eng D · Data · Global Azure · 3P', color: 'var(--ext)' }
+    ];
+
+    let selectedId = 'ofp';
+    let activeDomain = 'all';
+    let searchTerm = '';
+
+    // Tab switching
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    function getRelations(id) {
+      const up = LINKS.filter(l => l.to === id);
+      const down = LINKS.filter(l => l.from === id);
+      return { up, down };
+    }
+
+    function renderMap() {
+      const container = document.getElementById('lanes-container');
+      const { up, down } = selectedId ? getRelations(selectedId) : { up: [], down: [] };
+      const upIds = new Set(up.map(l => l.from));
+      const downIds = new Set(down.map(l => l.to));
+
+      container.innerHTML = '';
+      LANE_CONFIG.forEach(lane => {
+        if (activeDomain !== 'all' && activeDomain !== lane.key) return;
+        const nodes = SYSTEMS.filter(s => s.domain === lane.key && (!searchTerm || (s.name + s.short + s.owner).toLowerCase().includes(searchTerm)));
+        if (!nodes.length) return;
+
+        const laneEl = document.createElement('div');
+        laneEl.className = 'domain-lane';
+        laneEl.innerHTML = `
+          <div class="lane-header">
+            <div class="lane-title"><span class="dot" style="background:${lane.color}"></span>${lane.title}</div>
+            <div class="lane-owner">${lane.owner}</div>
+          </div>
+          <div class="node-grid"></div>
+        `;
+        const grid = laneEl.querySelector('.node-grid');
+
+        nodes.forEach(sys => {
+          const btn = document.createElement('button');
+          btn.className = 'sys-node';
+          let badge = '';
+          if (selectedId) {
+            if (sys.id === selectedId) {
+              btn.classList.add('selected');
+              badge = '<span class="rel-badge sel">Selected</span>';
+            } else if (upIds.has(sys.id)) {
+              btn.classList.add('upstream');
+              badge = '<span class="rel-badge up">Input</span>';
+            } else if (downIds.has(sys.id)) {
+              btn.classList.add('downstream');
+              badge = '<span class="rel-badge down">Output</span>';
+            } else {
+              btn.classList.add('dimmed');
+            }
+          }
+          btn.innerHTML = `${badge}<div class="sys-node-name">${sys.name}</div><div class="sys-node-sub">${sys.short}</div>`;
+          btn.addEventListener('click', () => {
+            selectedId = sys.id;
+            renderMap();
+            renderInspector();
+          });
+          grid.appendChild(btn);
+        });
+
+        container.appendChild(laneEl);
+      });
+    }
+
+    function renderInspector() {
+      const sys = SYSTEMS.find(s => s.id === selectedId);
+      if (!sys) return;
+      document.getElementById('ins-title').textContent = sys.name;
+      document.getElementById('ins-desc').textContent = sys.desc;
+      document.getElementById('ins-meta').style.display = 'grid';
+      document.getElementById('ins-domain').textContent = sys.domainLabel;
+      document.getElementById('ins-owner').textContent = sys.owner;
+      document.getElementById('ins-type').textContent = sys.type;
+      document.getElementById('ins-team').textContent = sys.team;
+
+      const { up, down } = getRelations(sys.id);
+      const upWrap = document.getElementById('ins-up-wrap');
+      const downWrap = document.getElementById('ins-down-wrap');
+      const upEl = document.getElementById('ins-up');
+      const downEl = document.getElementById('ins-down');
+
+      upEl.innerHTML = '';
+      downEl.innerHTML = '';
+      upWrap.style.display = up.length ? 'block' : 'none';
+      downWrap.style.display = down.length ? 'block' : 'none';
+
+      up.forEach(l => {
+        const src = SYSTEMS.find(s => s.id === l.from);
+        if (!src) return;
+        const div = document.createElement('div');
+        div.className = 'conn-item';
+        div.innerHTML = `<div class="conn-item-head"><span>← ${src.name}</span><span style="color:#2563EB;font-size:11px;">Inspect</span></div><div class="conn-item-note">${l.note}</div>`;
+        div.addEventListener('click', () => { selectedId = src.id; renderMap(); renderInspector(); });
+        upEl.appendChild(div);
+      });
+
+      down.forEach(l => {
+        const dst = SYSTEMS.find(s => s.id === l.to);
+        if (!dst) return;
+        const div = document.createElement('div');
+        div.className = 'conn-item';
+        div.innerHTML = `<div class="conn-item-head"><span>→ ${dst.name}</span><span style="color:#059669;font-size:11px;">Inspect</span></div><div class="conn-item-note">${l.note}</div>`;
+        div.addEventListener('click', () => { selectedId = dst.id; renderMap(); renderInspector(); });
+        downEl.appendChild(div);
+      });
+    }
+
+    document.querySelectorAll('#domain-filters .filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#domain-filters .filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeDomain = pill.dataset.domain;
+        renderMap();
+      });
+    });
+
+    document.getElementById('map-search').addEventListener('input', e => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderMap();
+    });
+
+    document.getElementById('clear-selection').addEventListener('click', () => {
+      selectedId = null;
+      renderMap();
+    });
+
+    // Flows
+    let activeFlowId = FLOWS[0].id;
+    function renderFlows() {
+      const menu = document.getElementById('flow-menu');
+      const detail = document.getElementById('flow-detail');
+      menu.innerHTML = '';
+      FLOWS.forEach(f => {
+        const btn = document.createElement('button');
+        btn.className = 'flow-btn' + (f.id === activeFlowId ? ' active' : '');
+        btn.innerHTML = `<div class="flow-btn-num">${f.num}</div><div class="flow-btn-title">${f.title}</div><div class="flow-btn-sub">${f.sub}</div>`;
+        btn.addEventListener('click', () => { activeFlowId = f.id; renderFlows(); });
+        menu.appendChild(btn);
+      });
+
+      const cur = FLOWS.find(f => f.id === activeFlowId);
+      detail.innerHTML = `
+        <div style="font-size:11px;font-weight:700;color:var(--lulu-red);text-transform:uppercase;letter-spacing:0.06em;">${cur.num}</div>
+        <h2 style="font-size:22px;margin:4px 0 8px;">${cur.title}</h2>
+        <p style="font-size:13.5px;color:var(--text-secondary);">${cur.summary}</p>
+        <div class="flow-steps">
+          ${cur.steps.map((st, idx) => `
+            <div class="flow-step">
+              <div class="step-num">${idx + 1}</div>
+              <div>
+                <div class="step-route">${st.route.replace(/→/g, '<span class="arrow">→</span>')}</div>
+                <div class="step-desc">${st.desc}</div>
+                <div class="step-tags">${st.tags.map(t => `<span class="step-tag">${t}</span>`).join('')}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // Org
+    function renderOrg() {
+      const renderCards = (list, elId) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = list.map(c => `
+          <div class="org-card">
+            <div class="org-head">
+              <div>
+                <div class="org-domain" style="color:${c.color}">${c.domain}</div>
+                <div class="org-owner">${c.owner}</div>
+              </div>
+            </div>
+            <div class="org-members">
+              ${c.members.map(m => `<div class="member-row"><strong>${m[0]}</strong><span class="member-role">${m[1]}</span></div>`).join('')}
+            </div>
+          </div>
+        `).join('');
+      };
+      renderCards(CHARLEY_ORG, 'charley-org-grid');
+      renderCards(PEER_ORG, 'peer-org-grid');
+    }
+
+    // Matrix
+    function renderMatrix(query = '') {
+      const tbody = document.getElementById('matrix-body');
+      const q = query.trim().toLowerCase();
+      const rows = SYSTEMS.filter(s => !q || (s.name + s.domainLabel + s.owner + s.desc).toLowerCase().includes(q));
+      tbody.innerHTML = rows.map(s => {
+        const { up, down } = getRelations(s.id);
+        const upTxt = up.map(l => SYSTEMS.find(x => x.id === l.from)?.name).filter(Boolean).join(', ') || '—';
+        const downTxt = down.map(l => SYSTEMS.find(x => x.id === l.to)?.name).filter(Boolean).join(', ') || '—';
+        return `
+          <tr>
+            <td><strong style="color:var(--text)">${s.name}</strong><div style="font-size:11px;color:var(--text-muted)">${s.type}</div></td>
+            <td><span class="badge" style="background:var(--surface-muted);color:var(--text)">${s.domainLabel}</span></td>
+            <td>${s.owner}</td>
+            <td>${upTxt}</td>
+            <td>${downTxt}</td>
+            <td>${s.desc}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('matrix-search').addEventListener('input', e => renderMatrix(e.target.value));
+
+    document.getElementById('kpi-systems').textContent = SYSTEMS.length;
+    document.getElementById('kpi-links').textContent = LINKS.length;
+
+    renderMap();
+    renderInspector();
+    renderFlows();
+    renderOrg();
+    renderMatrix();
+  </script>
+</body>
+</html>
