@@ -304,7 +304,7 @@
       min-width: 1080px;
       display: flex;
       flex-direction: column;
-      gap: 42px; /* Generous orthogonal routing channels — never covers cards */
+      gap: 48px;
     }
 
     #svg-layer {
@@ -313,32 +313,102 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 12;
+      z-index: 18;
       overflow: visible;
     }
 
     .wire-idle {
       fill: none;
-      stroke: #D8D8D4;
-      stroke-width: 1.15;
+      stroke: #D6D6D2;
+      stroke-width: 1.25;
+      stroke-dasharray: 4 4;
     }
 
     .wire-portal {
       fill: none;
-      stroke: #B0B0AA;
-      stroke-width: 1.35;
+      stroke: #AEAEA8;
+      stroke-width: 1.5;
+      stroke-dasharray: 6 5;
+      animation: luluFlow 1.4s linear infinite;
     }
 
     .wire-up {
       fill: none;
       stroke: #111111;
-      stroke-width: 1.9;
+      stroke-width: 2.3;
+      stroke-dasharray: 8 6;
+      animation: luluFlow 0.9s linear infinite;
     }
 
     .wire-down {
       fill: none;
       stroke: #D31334;
-      stroke-width: 1.9;
+      stroke-width: 2.3;
+      stroke-dasharray: 8 6;
+      animation: luluFlow 0.9s linear infinite;
+    }
+
+    @keyframes luluFlow {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Floating Line Badges — Pure lululemon Charcoal & Crimson, Anti-Collision Positioned */
+    .wire-badges-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 26;
+    }
+
+    .wire-badge {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      pointer-events: auto;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(17, 17, 17, 0.14);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .wire-badge:hover {
+      z-index: 40;
+      transform: translate(-50%, -50%) scale(1.04);
+      box-shadow: 0 6px 18px rgba(17, 17, 17, 0.24);
+    }
+
+    .wire-badge.badge-up {
+      background: #111111;
+      color: #FFFFFF;
+      border: 1px solid #111111;
+    }
+
+    .wire-badge.badge-down {
+      background: #D31334;
+      color: #FFFFFF;
+      border: 1px solid #B00F2B;
+    }
+
+    .wire-badge-dir {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 1px 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wire-up, .wire-down, .wire-portal { animation: none; stroke-dasharray: none; }
     }
 
     /* Architectural Swimlane Rows */
@@ -765,18 +835,24 @@
 
     .arrow-line {
       flex: 1;
-      height: 1.5px;
-      background: var(--ink);
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--lulu-red) 0 8px, transparent 8px 13px);
+      background-size: 26px 2px;
+      animation: streamMarch 0.9s linear infinite;
       position: relative;
     }
     .arrow-line::after {
       content: "";
       position: absolute;
-      right: 0;
+      right: -2px;
       top: -3.5px;
-      border-top: 4px solid transparent;
-      border-bottom: 4px solid transparent;
-      border-left: 7px solid var(--ink);
+      border-top: 4.5px solid transparent;
+      border-bottom: 4.5px solid transparent;
+      border-left: 8px solid var(--lulu-red);
+    }
+    @keyframes streamMarch {
+      from { background-position: 0 0; }
+      to { background-position: 26px 0; }
     }
 
     .step-timing {
@@ -967,12 +1043,12 @@
 
       <div class="legend-bar">
         <span class="legend-unit">
-          <span class="line-swatch" style="background:#111111"></span>
-          <span>黑色实线：上游数据输入 (IN)</span>
+          <span class="line-swatch" style="background:repeating-linear-gradient(90deg,#111 0 6px,transparent 6px 10px)"></span>
+          <span>黑色动态流线：上游数据输入 (IN)</span>
         </span>
         <span class="legend-unit">
-          <span class="line-swatch" style="background:#D31334"></span>
-          <span>红色实线：下游数据输出 (OUT)</span>
+          <span class="line-swatch" style="background:repeating-linear-gradient(90deg,#D31334 0 6px,transparent 6px 10px)"></span>
+          <span>红色动态流线：下游数据输出 (OUT)</span>
         </span>
         <span class="legend-unit">
           <span style="font-size:11px;font-weight:700;color:#D31334;letter-spacing:0.06em">PORTAL</span>
@@ -1026,9 +1102,9 @@
     <section id="view-1" role="tabpanel" aria-labelledby="tab-1">
       <div class="toolbar">
         <div class="seg-group" id="mode-group">
-          <button type="button" class="seg-btn active" data-mode="focus">聚焦模式（点选节点展示正交连线与内嵌数据说明）</button>
-          <button type="button" class="seg-btn" data-mode="portals">显示全部 Portal 间背景连线</button>
-          <button type="button" class="seg-btn" data-mode="all">显示全量 62 条背景连线</button>
+          <button type="button" class="seg-btn active" data-mode="focus">动态聚焦（点选节点展示动态流向线 + 线上数据标签）</button>
+          <button type="button" class="seg-btn" data-mode="portals">显示全部 Portal 动态背景流线</button>
+          <button type="button" class="seg-btn" data-mode="all">显示全量 62 条架构流线</button>
         </div>
 
         <div class="quick-bar" id="quick-bar">
@@ -1059,6 +1135,7 @@
               </defs>
               <g id="svg-wires"></g>
             </svg>
+            <div class="wire-badges-layer" id="wire-badges-layer"></div>
 
             <!-- TIER 1: UPSTREAM -->
             <div class="tier-grid cols-2">
@@ -1502,7 +1579,7 @@
     let selectedId = 'ofp';
     let wireMode = 'focus'; // 'focus' | 'portals' | 'all'
 
-    // Render Blueprint Cards (with zero-overlap inline flow notes on connected cards!)
+    // Render Blueprint Cards (clean cards while dynamic curves carry floating anti-collision data badges)
     function renderCards() {
       ['z-global', 'z-front', 'z-sc', 'z-omni', 'z-product', 'z-3p', 'z-corp', 'z-base'].forEach(id => {
         document.getElementById(id).innerHTML = '';
@@ -1527,7 +1604,6 @@
         card.className = 'sys-card' + (sys.spanAll ? ' span-all' : '');
 
         let roleTag = '';
-        let inlineFlowHtml = '';
 
         if (selectedId) {
           const isUp = Boolean(upMap[sys.id]);
@@ -1538,19 +1614,13 @@
             roleTag = '<span class="sys-role-tag tag-sel">SELECTED</span>';
           } else if (isUp && isDown) {
             card.classList.add('state-up');
-            roleTag = '<span class="sys-role-tag tag-bi">IN / OUT</span>';
-            inlineFlowHtml = `
-              <div class="inline-flow-note note-up">IN ← ${upMap[sys.id]}</div>
-              <div class="inline-flow-note note-down" style="margin-top:4px;padding-top:4px;border-top:1px dashed #E5E5E0">OUT → ${downMap[sys.id]}</div>
-            `;
+            roleTag = '<span class="sys-role-tag tag-bi">IN ⇄ OUT</span>';
           } else if (isUp) {
             card.classList.add('state-up');
             roleTag = '<span class="sys-role-tag tag-up">INPUT</span>';
-            inlineFlowHtml = `<div class="inline-flow-note note-up">传入 → ${upMap[sys.id]}</div>`;
           } else if (isDown) {
             card.classList.add('state-down');
             roleTag = '<span class="sys-role-tag tag-down">OUTPUT</span>';
-            inlineFlowHtml = `<div class="inline-flow-note note-down">接收 ← ${downMap[sys.id]}</div>`;
           } else if (wireMode === 'focus') {
             card.classList.add('state-dim');
           }
@@ -1566,7 +1636,6 @@
             <div class="sys-en">${sys.en}</div>
             <div class="sys-brief">${sys.brief}</div>
           </div>
-          ${inlineFlowHtml}
         `;
 
         card.addEventListener('click', () => {
@@ -1579,96 +1648,100 @@
       });
     }
 
-    // Orthogonal Manhattan SVG Router with Rounded 6px Architectural Corners
-    function buildOrthogonalPath(x1, y1, x2, y2, verticalFirst, trackOffset = 0) {
-      const r = 6;
-      if (verticalFirst) {
-        const midY = (y1 + y2) / 2 + trackOffset;
-        if (Math.abs(x2 - x1) < 2) {
-          return `M ${x1} ${y1} L ${x2} ${y2}`;
-        }
-        const dirY1 = midY > y1 ? 1 : -1;
-        const dirX = x2 > x1 ? 1 : -1;
-        const dirY2 = y2 > midY ? 1 : -1;
-        const cr = Math.min(r, Math.abs(midY - y1) / 2, Math.abs(x2 - x1) / 2, Math.abs(y2 - midY) / 2);
-        return [
-          `M ${x1} ${y1}`,
-          `L ${x1} ${midY - dirY1 * cr}`,
-          `Q ${x1} ${midY} ${x1 + dirX * cr} ${midY}`,
-          `L ${x2 - dirX * cr} ${midY}`,
-          `Q ${x2} ${midY} ${x2} ${midY + dirY2 * cr}`,
-          `L ${x2} ${y2}`
-        ].join(' ');
+    // Evaluate point on cubic Bezier at t in [0, 1]
+    function cubicPoint(p0, p1, p2, p3, t) {
+      const mt = 1 - t;
+      const x = mt*mt*mt*p0.x + 3*mt*mt*t*p1.x + 3*mt*t*t*p2.x + t*t*t*p3.x;
+      const y = mt*mt*mt*p0.y + 3*mt*mt*t*p1.y + 3*mt*t*t*p2.y + t*t*t*p3.y;
+      return { x, y };
+    }
+
+    // Smooth Dynamic Curved Path with Bidirectional Separation + Animated Flowing Particles
+    function computeDynamicCurve(el1, el2, bRect, curveSign = 0, slotShift = 0) {
+      const r1 = el1.getBoundingClientRect();
+      const r2 = el2.getBoundingClientRect();
+
+      const b1 = {
+        cx: r1.left - bRect.left + r1.width / 2,
+        cy: r1.top - bRect.top + r1.height / 2,
+        top: r1.top - bRect.top,
+        bottom: r1.bottom - bRect.top,
+        left: r1.left - bRect.left,
+        right: r1.right - bRect.left
+      };
+      const b2 = {
+        cx: r2.left - bRect.left + r2.width / 2,
+        cy: r2.top - bRect.top + r2.height / 2,
+        top: r2.top - bRect.top,
+        bottom: r2.bottom - bRect.top,
+        left: r2.left - bRect.left,
+        right: r2.right - bRect.left
+      };
+
+      const dx = b2.cx - b1.cx;
+      const dy = b2.cy - b1.cy;
+
+      let p0, p1, p2, p3;
+      const bow = curveSign * 26;
+
+      if (Math.abs(dy) > Math.abs(dx) * 0.48) {
+        p0 = { x: b1.cx + slotShift + curveSign * 12, y: dy > 0 ? b1.bottom : b1.top };
+        p3 = { x: b2.cx + slotShift + curveSign * 12, y: dy > 0 ? b2.top : b2.bottom };
+        const spanY = (p3.y - p0.y) * 0.52;
+        p1 = { x: p0.x + bow, y: p0.y + spanY };
+        p2 = { x: p3.x + bow, y: p3.y - spanY };
       } else {
-        const midX = (x1 + x2) / 2 + trackOffset;
-        if (Math.abs(y2 - y1) < 2) {
-          return `M ${x1} ${y1} L ${x2} ${y2}`;
+        p0 = { x: dx > 0 ? b1.right : b1.left, y: b1.cy + slotShift + curveSign * 10 };
+        p3 = { x: dx > 0 ? b2.left : b2.right, y: b2.cy + slotShift + curveSign * 10 };
+        const spanX = (p3.x - p0.x) * 0.52;
+        p1 = { x: p0.x + spanX, y: p0.y + bow };
+        p2 = { x: p3.x - spanX, y: p3.y + bow };
+      }
+
+      const d = `M ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} C ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}, ${p3.x.toFixed(1)} ${p3.y.toFixed(1)}`;
+      const tBadge = curveSign === 0 ? 0.5 : (curveSign > 0 ? 0.42 : 0.58);
+      const anchor = cubicPoint(p0, p1, p2, p3, tBadge);
+      return { d, bx: anchor.x, by: anchor.y };
+    }
+
+    // 2D Anti-Collision Relaxation so wire badges never pile on top of each other
+    function relaxBadges(items, boardWidth) {
+      const W = 216;
+      const H = 29;
+      for (let iter = 0; iter < 18; iter++) {
+        for (let i = 0; i < items.length; i++) {
+          for (let j = i + 1; j < items.length; j++) {
+            const a = items[i];
+            const b = items[j];
+            const ox = W - Math.abs(a.x - b.x);
+            const oy = H - Math.abs(a.y - b.y);
+            if (ox > 0 && oy > 0) {
+              if (oy <= ox) {
+                const pushY = (oy / 2) + 2;
+                if (a.y <= b.y) { a.y -= pushY; b.y += pushY; }
+                else { a.y += pushY; b.y -= pushY; }
+              } else {
+                const pushX = (ox / 2) + 4;
+                if (a.x <= b.x) { a.x -= pushX; b.x += pushX; }
+                else { a.x += pushX; b.x -= pushX; }
+              }
+            }
+          }
+          items[i].x = Math.max(115, Math.min(boardWidth - 115, items[i].x));
         }
-        const dirX1 = midX > x1 ? 1 : -1;
-        const dirY = y2 > y1 ? 1 : -1;
-        const dirX2 = x2 > midX ? 1 : -1;
-        const cr = Math.min(r, Math.abs(midX - x1) / 2, Math.abs(y2 - y1) / 2, Math.abs(x2 - midX) / 2);
-        return [
-          `M ${x1} ${y1}`,
-          `L ${midX - dirX1 * cr} ${y1}`,
-          `Q ${midX} ${y1} ${midX} ${y1 + dirY * cr}`,
-          `L ${midX} ${y2 - dirY * cr}`,
-          `Q ${midX} ${y2} ${midX + dirX2 * cr} ${y2}`,
-          `L ${x2} ${y2}`
-        ].join(' ');
       }
     }
 
     function renderWires() {
       const board = document.getElementById('blueprint-board');
       const g = document.getElementById('svg-wires');
+      const badgeLayer = document.getElementById('wire-badges-layer');
       if (!board || board.offsetParent === null) return;
       g.innerHTML = '';
+      badgeLayer.innerHTML = '';
 
       const bRect = board.getBoundingClientRect();
-
-      function connectElements(el1, el2, cls, marker, staggerIdx = 0) {
-        const r1 = el1.getBoundingClientRect();
-        const r2 = el2.getBoundingClientRect();
-
-        const b1 = {
-          cx: r1.left - bRect.left + r1.width / 2,
-          cy: r1.top - bRect.top + r1.height / 2,
-          top: r1.top - bRect.top,
-          bottom: r1.bottom - bRect.top,
-          left: r1.left - bRect.left,
-          right: r1.right - bRect.left
-        };
-        const b2 = {
-          cx: r2.left - bRect.left + r2.width / 2,
-          cy: r2.top - bRect.top + r2.height / 2,
-          top: r2.top - bRect.top,
-          bottom: r2.bottom - bRect.top,
-          left: r2.left - bRect.left,
-          right: r2.right - bRect.left
-        };
-
-        const dx = b2.cx - b1.cx;
-        const dy = b2.cy - b1.cy;
-        const shift = ((staggerIdx % 5) - 2) * 4;
-
-        let d;
-        if (Math.abs(dy) > Math.abs(dx) * 0.45) {
-          const y1 = dy > 0 ? b1.bottom : b1.top;
-          const y2 = dy > 0 ? b2.top : b2.bottom;
-          d = buildOrthogonalPath(b1.cx + shift, y1, b2.cx + shift, y2, true, shift);
-        } else {
-          const x1 = dx > 0 ? b1.right : b1.left;
-          const x2 = dx > 0 ? b2.left : b2.right;
-          d = buildOrthogonalPath(x1, b1.cy + shift, x2, b2.cy + shift, false, shift);
-        }
-
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', d);
-        path.setAttribute('class', cls);
-        path.setAttribute('marker-end', `url(#${marker})`);
-        g.appendChild(path);
-      }
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (wireMode === 'portals' || wireMode === 'all') {
         const pool = wireMode === 'portals' ? LINKS.filter(l => l.portalFlow) : LINKS;
@@ -1676,20 +1749,79 @@
           if (selectedId && (l.from === selectedId || l.to === selectedId)) return;
           const e1 = document.getElementById('card-' + l.from);
           const e2 = document.getElementById('card-' + l.to);
-          if (e1 && e2) {
-            connectElements(e1, e2, wireMode === 'portals' ? 'wire-portal' : 'wire-idle', 'mk-idle', i);
-          }
+          if (!e1 || !e2) return;
+          const { d } = computeDynamicCurve(e1, e2, bRect, 0, ((i % 3) - 1) * 4);
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('class', wireMode === 'portals' ? 'wire-portal' : 'wire-idle');
+          path.setAttribute('marker-end', 'url(#mk-idle)');
+          g.appendChild(path);
         });
       }
 
       if (selectedId) {
         const active = LINKS.filter(l => l.from === selectedId || l.to === selectedId);
+        const badgeRecords = [];
+
         active.forEach((l, i) => {
           const e1 = document.getElementById('card-' + l.from);
           const e2 = document.getElementById('card-' + l.to);
           if (!e1 || !e2) return;
+
           const isUp = l.to === selectedId;
-          connectElements(e1, e2, isUp ? 'wire-up' : 'wire-down', isUp ? 'mk-up' : 'mk-down', i);
+          const hasTwin = active.some(o => o.from === l.to && o.to === l.from);
+          const curveSign = hasTwin ? (isUp ? -1 : 1) : 0;
+          const slotShift = ((i % 5) - 2) * 7;
+
+          const { d, bx, by } = computeDynamicCurve(e1, e2, bRect, curveSign, slotShift);
+
+          const pathId = `active-wire-${i}`;
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('id', pathId);
+          path.setAttribute('d', d);
+          path.setAttribute('class', isUp ? 'wire-up' : 'wire-down');
+          path.setAttribute('marker-end', isUp ? 'url(#mk-up)' : 'url(#mk-down)');
+          g.appendChild(path);
+
+          // Moving data packet particle along the curve in the direction of transfer
+          if (!reduceMotion) {
+            const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            dot.setAttribute('r', '3.6');
+            dot.setAttribute('fill', isUp ? '#111111' : '#D31334');
+            const anim = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+            anim.setAttribute('dur', `${(1.8 + (i % 4) * 0.25).toFixed(2)}s`);
+            anim.setAttribute('repeatCount', 'indefinite');
+            anim.setAttribute('path', d);
+            dot.appendChild(anim);
+            g.appendChild(dot);
+          }
+
+          badgeRecords.push({
+            x: bx,
+            y: by,
+            isUp,
+            peerId: isUp ? l.from : l.to,
+            label: l.label,
+            freq: l.freq
+          });
+        });
+
+        relaxBadges(badgeRecords, bRect.width);
+
+        badgeRecords.forEach(rec => {
+          const pill = document.createElement('div');
+          pill.className = 'wire-badge ' + (rec.isUp ? 'badge-up' : 'badge-down');
+          pill.style.left = rec.x.toFixed(1) + 'px';
+          pill.style.top = rec.y.toFixed(1) + 'px';
+          const shortTxt = rec.label.length > 18 ? rec.label.slice(0, 18) + '…' : rec.label;
+          pill.title = `${rec.isUp ? '上游输入 (IN)' : '下游输出 (OUT)'} · ${rec.label} [${rec.freq}]（点击跳转该节点）`;
+          pill.innerHTML = `<span class="wire-badge-dir">${rec.isUp ? 'IN' : 'OUT'}</span><span>${shortTxt}</span>`;
+          pill.addEventListener('click', () => {
+            selectedId = rec.peerId;
+            syncQuickChips();
+            refreshAll();
+          });
+          badgeLayer.appendChild(pill);
         });
       }
     }
