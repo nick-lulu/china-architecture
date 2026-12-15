@@ -1,27 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SCM Charley Team · China Architecture & Data Flow</title>
+  <title>SCM Charley 团队 · 中国区系统架构与 Portal 数据流全景图</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAFAFB;
+      --bg: #F7F8FA;
       --surface: #FFFFFF;
-      --surface-muted: #F4F5F7;
-      --border: #E5E7EB;
-      --border-strong: #D1D5DB;
+      --surface-muted: #F1F3F6;
+      --border: #E2E5EC;
+      --border-strong: #CBD0DC;
       --text: #111827;
-      --text-secondary: #4B5563;
+      --text-secondary: #374151;
       --text-muted: #6B7280;
+
       --lulu-red: #C8102E;
       --lulu-red-soft: #FDF2F4;
-      --lulu-red-border: #F5C2CA;
+      --lulu-red-border: #F5BCC6;
+
       --omni: #C8102E;
-      --omni-bg: #FDF2F4;
+      --omni-bg: #FFF5F6;
       --sc: #0F766E;
       --sc-bg: #F0FDFA;
       --product: #1D4ED8;
@@ -30,62 +32,66 @@
       --corp-bg: #F5F3FF;
       --ops: #B45309;
       --ops-bg: #FFFBEB;
-      --ext: #374151;
-      --ext-bg: #F3F4F6;
-      --radius: 12px;
-      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
-      --shadow-md: 0 4px 16px rgba(17, 24, 39, 0.06);
+      --ext: #334155;
+      --ext-bg: #F1F5F9;
+
+      --up-blue: #1D4ED8;
+      --up-bg: #EFF6FF;
+      --down-green: #047857;
+      --down-bg: #ECFDF5;
+
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.05);
+      --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, h4, .font-display {
-      font-family: 'Outfit', sans-serif;
-      letter-spacing: -0.02em;
-    }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
+    .en-font { font-family: 'Outfit', 'Noto Sans SC', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
 
     /* Top Header */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
-      max-width: 1440px;
+      max-width: 1560px;
       margin: 0 auto;
-      padding: 14px 28px;
+      padding: 12px 24px 0;
+    }
+
+    .topbar-row1 {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
+      padding-bottom: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand-mark {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: var(--lulu-red);
       color: #fff;
@@ -93,123 +99,151 @@
       place-items: center;
       font-family: 'Outfit', sans-serif;
       font-weight: 700;
-      font-size: 15px;
-      letter-spacing: -0.03em;
+      font-size: 17px;
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--text);
     }
 
     .brand-sub {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
     }
 
-    .nav-tabs {
+    .legend-inline {
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
       background: var(--surface-muted);
-      padding: 4px;
-      border-radius: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
       border: 1px solid var(--border);
     }
 
-    .nav-tab {
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+
+    /* Accessible Single-Row Tablist */
+    .tablist {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-top: 1px solid var(--surface-muted);
+    }
+    .tablist::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      position: relative;
+      flex: none;
       border: none;
       background: transparent;
-      padding: 7px 14px;
-      border-radius: 7px;
-      font-size: 13px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 14px;
       font-weight: 600;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: color 0.15s ease;
     }
 
-    .nav-tab:hover { color: var(--text); }
+    .tab-btn:hover { color: var(--text); }
 
-    .nav-tab.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
+    .tab-btn[aria-selected="true"] {
+      color: var(--lulu-red);
     }
 
-    /* Main Layout */
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--lulu-red);
+    }
+
+    /* Main Container */
     .container {
-      max-width: 1440px;
+      max-width: 1560px;
       margin: 0 auto;
-      padding: 24px 28px 64px;
+      padding: 20px 24px 64px;
     }
 
-    /* KPI Strip */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .kpi-card {
+    /* Intro Guide Banner */
+    .guide-banner {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 4px solid var(--lulu-red);
       border-radius: var(--radius);
       padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
       box-shadow: var(--shadow-sm);
     }
 
-    .kpi-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .kpi-value {
-      font-family: 'Outfit', sans-serif;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .kpi-note {
-      font-size: 12px;
+    .guide-text {
+      font-size: 13.5px;
       color: var(--text-secondary);
-      margin-top: 2px;
     }
 
-    /* Tab Panels */
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .guide-text strong { color: var(--text); }
 
-    /* Filter Bar */
-    .toolbar {
+    .guide-stats {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .stat-chip b {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      color: var(--lulu-red);
+      margin-right: 3px;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
-    .pill-group {
+    .btn-group {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
-    .filter-pill {
+    .mode-btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-secondary);
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 12px;
+      font-family: inherit;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -218,12 +252,18 @@
       transition: all 0.15s ease;
     }
 
-    .filter-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .mode-btn:hover { border-color: var(--border-strong); color: var(--text); }
 
-    .filter-pill.active {
+    .mode-btn.active {
       background: var(--text);
       color: #fff;
       border-color: var(--text);
+    }
+
+    .mode-btn.red-active {
+      background: var(--lulu-red);
+      color: #fff;
+      border-color: var(--lulu-red);
     }
 
     .dot {
@@ -233,380 +273,492 @@
       display: inline-block;
     }
 
-    .search-box {
-      position: relative;
-      min-width: 260px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 8px 12px 8px 34px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 13px;
-      color: var(--text);
-      outline: none;
-    }
-
-    .search-box input:focus {
-      border-color: var(--lulu-red);
-      box-shadow: 0 0 0 3px var(--lulu-red-soft);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 13px;
-      pointer-events: none;
-    }
-
-    /* System Map Layout */
-    .map-workspace {
+    /* Architecture Canvas + Drawer Workspace */
+    .arch-layout {
       display: grid;
-      grid-template-columns: 1fr 380px;
-      gap: 20px;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 18px;
       align-items: start;
     }
 
-    .map-canvas {
+    .diagram-scroll {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
       box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+      padding: 18px;
     }
 
-    .map-hint {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
+    .diagram-board {
+      position: relative;
+      min-width: 1060px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      flex-direction: column;
+      gap: 22px;
     }
 
-    .domain-lane {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      background: var(--bg);
+    /* SVG Connector Overlay */
+    #svg-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+      overflow: visible;
     }
 
-    .domain-lane:last-child { margin-bottom: 0; }
-
-    .lane-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      gap: 10px;
+    .flow-path-bg {
+      fill: none;
+      stroke: #CBD5E1;
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4;
+      opacity: 0.55;
     }
 
-    .lane-title {
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .flow-path-portal {
+      fill: none;
+      stroke: #94A3B8;
+      stroke-width: 1.8;
+      opacity: 0.7;
     }
 
-    .lane-owner {
+    .flow-path-up {
+      fill: none;
+      stroke: var(--up-blue);
+      stroke-width: 2.6;
+      stroke-dasharray: 7 5;
+      animation: dashMove 1s linear infinite;
+    }
+
+    .flow-path-down {
+      fill: none;
+      stroke: var(--down-green);
+      stroke-width: 2.6;
+      stroke-dasharray: 7 5;
+      animation: dashMove 1s linear infinite;
+    }
+
+    @keyframes dashMove {
+      to { stroke-dashoffset: -24; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flow-path-up, .flow-path-down { animation: none; stroke-dasharray: none; }
+    }
+
+    /* Floating Labels on SVG Lines */
+    .line-labels-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    .edge-pill {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 3px 8px;
+      border-radius: 6px;
       font-size: 11px;
       font-weight: 600;
-      color: var(--text-muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .node-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .sys-node {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 12px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-align: left;
-      min-width: 145px;
-      max-width: 240px;
-      position: relative;
-    }
-
-    .sys-node:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .sys-node.selected {
-      border-color: var(--lulu-red);
-      background: var(--lulu-red-soft);
-      box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.15);
-    }
-
-    .sys-node.upstream {
-      border-color: #2563EB;
-      background: #EFF6FF;
-    }
-
-    .sys-node.downstream {
-      border-color: #059669;
-      background: #ECFDF5;
-    }
-
-    .sys-node.dimmed {
-      opacity: 0.35;
-    }
-
-    .sys-node-name {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .sys-node-sub {
-      font-size: 11px;
-      color: var(--text-muted);
       white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      max-width: 230px;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .rel-badge {
-      position: absolute;
-      top: -7px;
-      right: 8px;
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .edge-pill.up {
+      background: #1D4ED8;
+      color: #fff;
     }
 
-    .rel-badge.up { background: #2563EB; color: #fff; }
-    .rel-badge.down { background: #059669; color: #fff; }
-    .rel-badge.sel { background: var(--lulu-red); color: #fff; }
-
-    /* Inspector Panel */
-    .inspector {
-      position: sticky;
-      top: 84px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: var(--shadow-md);
+    .edge-pill.down {
+      background: #047857;
+      color: #fff;
     }
 
-    .inspector-tag {
-      display: inline-flex;
+    /* Architecture Swimlane Tiers */
+    .tier-row {
+      display: grid;
+      gap: 14px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .tier-2col { grid-template-columns: 1fr 1fr; }
+    .tier-3col { grid-template-columns: 1.15fr 1.25fr 0.95fr; }
+    .tier-1col { grid-template-columns: 1fr; }
+
+    .zone-box {
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px 14px;
+      background: #FAFBFD;
+      position: relative;
+    }
+
+    .zone-box.zone-omni { background: var(--omni-bg); border-color: #F3C6CE; }
+    .zone-box.zone-sc { background: var(--sc-bg); border-color: #B6EBE5; }
+    .zone-box.zone-product { background: var(--product-bg); border-color: #BFDBFE; }
+    .zone-box.zone-corp { background: var(--corp-bg); border-color: #DDD6FE; }
+    .zone-box.zone-ops { background: var(--ops-bg); border-color: #FDE68A; }
+    .zone-box.zone-ext { background: var(--ext-bg); border-color: #CBD5E1; }
+
+    .zone-header {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
-    .inspector h3 {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .inspector-desc {
+    .zone-title {
       font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-    }
-
-    .inspector-meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 16px;
-      padding: 10px 12px;
-      background: var(--surface-muted);
-      border-radius: 10px;
-      font-size: 12px;
-    }
-
-    .meta-k { color: var(--text-muted); font-size: 11px; }
-    .meta-v { font-weight: 600; color: var(--text); }
-
-    .conn-section { margin-top: 14px; }
-    .conn-title {
-      font-size: 11px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .conn-list {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 6px;
-    }
-
-    .conn-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12px;
-      cursor: pointer;
-      background: var(--bg);
-      transition: all 0.12s ease;
-    }
-
-    .conn-item:hover { border-color: var(--lulu-red); background: var(--surface); }
-    .conn-item-head { font-weight: 700; color: var(--text); display: flex; justify-content: space-between; }
-    .conn-item-note { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
-
-    /* Data Flows Tab */
-    .flow-grid {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .flow-menu {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .flow-btn {
-      text-align: left;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .flow-btn:hover { border-color: var(--border-strong); }
-
-    .flow-btn.active {
-      border-color: var(--lulu-red);
-      background: var(--lulu-red-soft);
-    }
-
-    .flow-btn-num {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--lulu-red);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .flow-btn-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
       color: var(--text);
-      margin: 2px 0;
     }
 
-    .flow-btn-sub {
-      font-size: 12px;
+    .zone-owner {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(0,0,0,0.08);
       color: var(--text-secondary);
     }
 
-    .flow-detail {
+    .nodes-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .nodes-wrap.hub-layout {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .node-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+      font-family: inherit;
+    }
+
+    .node-card:hover {
+      border-color: var(--text-secondary);
+      transform: translateY(-1px);
       box-shadow: var(--shadow-sm);
     }
 
-    .flow-steps {
-      margin-top: 20px;
+    .node-card.hub-core {
+      grid-column: span 3;
+      background: #FFF;
+      border: 2px solid var(--lulu-red);
+      padding: 11px 14px;
+    }
+
+    .node-kind {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    .kind-portal { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .kind-core { background: #FCE7F3; color: #9D174D; border: 1px solid #FBCFE8; }
+    .kind-engine { background: #CCFBF1; color: #115E59; border: 1px solid #99F6E4; }
+    .kind-ext { background: #E2E8F0; color: #334155; }
+
+    .node-cn {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .node-en {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .node-brief {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* Selection States */
+    .node-card.is-selected {
+      border: 2px solid var(--lulu-red);
+      background: #FFF9FA;
+      box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.14);
+      z-index: 20;
+    }
+
+    .node-card.is-up {
+      border: 2px solid var(--up-blue);
+      background: var(--up-bg);
+      z-index: 18;
+    }
+
+    .node-card.is-down {
+      border: 2px solid var(--down-green);
+      background: var(--down-bg);
+      z-index: 18;
+    }
+
+    .node-card.is-dimmed {
+      opacity: 0.28;
+    }
+
+    .state-tag {
+      position: absolute;
+      top: -9px;
+      right: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      color: #fff;
+    }
+    .state-tag.sel { background: var(--lulu-red); }
+    .state-tag.up { background: var(--up-blue); }
+    .state-tag.down { background: var(--down-green); }
+
+    /* Right Inspector Drawer */
+    .inspector-card {
+      position: sticky;
+      top: 108px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      max-height: calc(100vh - 128px);
+      overflow-y: auto;
+    }
+
+    .ins-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .ins-title-cn {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ins-title-en {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-family: 'Outfit', sans-serif;
+      margin-bottom: 10px;
+    }
+
+    .ins-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ins-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+
+    .meta-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    .meta-label { font-size: 11px; color: var(--text-muted); }
+    .meta-val { font-weight: 700; color: var(--text); margin-top: 1px; }
+
+    .flow-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .flow-rel-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      background: #FAFBFD;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+
+    .flow-rel-card:hover {
+      border-color: var(--lulu-red);
+      background: #fff;
+    }
+
+    .flow-rel-card.up-border { border-left: 3.5px solid var(--up-blue); }
+    .flow-rel-card.down-border { border-left: 3.5px solid var(--down-green); }
+
+    .rel-target {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rel-payload {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .rel-freq {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* TAB 2: PORTAL-TO-PORTAL DATA FLOW CHAINS */
+    .chain-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chain-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chain-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .chain-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .portal-hop-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .flow-step {
+    .hop-row {
       display: grid;
-      grid-template-columns: 34px 1fr;
-      gap: 14px;
-      align-items: start;
-      padding: 14px;
+      grid-template-columns: 230px minmax(220px, 1fr) 230px;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: var(--bg);
     }
 
-    .step-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: var(--text);
-      color: #fff;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      display: grid;
-      place-items: center;
-    }
-
-    .step-route {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .step-route .arrow { color: var(--lulu-red); margin: 0 6px; }
-
-    .step-desc {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
-
-    .step-tags {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .step-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 6px;
+    .hop-box {
       background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .hop-box:hover { border-color: var(--lulu-red); }
+
+    .hop-box-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .hop-box-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .hop-arrow-mid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 8px;
     }
 
-    /* Org Tab */
+    .hop-data-pill {
+      background: var(--surface);
+      border: 1px solid var(--lulu-red-border);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hop-line {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--lulu-red);
+      margin-top: 4px;
+    }
+
+    /* TAB 3: ORG CARDS */
     .org-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
       margin-bottom: 24px;
     }
@@ -619,739 +771,1055 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .org-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: start;
-      margin-bottom: 12px;
+    .org-card-head {
       padding-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
 
-    .org-domain { font-size: 15px; font-weight: 700; }
-    .org-owner { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+    .org-card-title { font-size: 16px; font-weight: 700; }
+    .org-card-owner { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
 
-    .org-members {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
+    .org-Apps {
+      font-size: 12px;
+      background: var(--surface-muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      color: var(--text-secondary);
     }
 
-    .member-row {
+    .member-list { display: flex; flex-direction: column; gap: 6px; }
+    .member-item {
       display: flex;
       justify-content: space-between;
       font-size: 12.5px;
-      padding: 4px 8px;
-      border-radius: 6px;
+      padding: 5px 8px;
       background: var(--bg);
+      border-radius: 6px;
     }
 
-    .member-role { color: var(--text-muted); font-size: 11.5px; }
-
-    /* Matrix Table */
-    .table-wrap {
+    /* TAB 4: RESPONSIVE TABLE */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: 76vh;
+      container-type: inline-size;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      overflow: hidden;
       box-shadow: var(--shadow-sm);
     }
 
     table {
       width: 100%;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0;
       font-size: 12.5px;
     }
 
-    th {
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 3;
+    }
+
+    thead th {
       text-align: left;
       padding: 12px 14px;
       background: var(--surface-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
+      color: var(--text);
       border-bottom: 1px solid var(--border);
     }
 
-    td {
+    tbody th, tbody td {
       padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
-      color: var(--text-secondary);
+      text-align: left;
     }
 
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: #FAFAFB; }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--surface);
+      z-index: 1;
+      min-width: 190px;
     }
 
-    @media (max-width: 1100px) {
-      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
-      .map-workspace, .flow-grid { grid-template-columns: 1fr; }
-      .inspector { position: static; }
+    tbody tr:hover td, tbody tr:hover th {
+      background: #FAFBFD;
+    }
+
+    @container (width < 720px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { border-bottom: 2px solid var(--border); padding: 8px 0; }
+      tbody th { position: static; background: var(--surface-muted); }
+    }
+
+    @media (max-width: 1180px) {
+      .arch-layout { grid-template-columns: 1fr; }
+      .inspector-card { position: static; max-height: none; }
+      .hop-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">Ω</div>
-        <div>
-          <div class="brand-title">SCM Charley Team · China Architecture &amp; Data Flow</div>
-          <div class="brand-sub">Source: <span class="mono">china architecture.mp4</span> (Jacky Zhong) · Org, Systems &amp; Cross-Team Integration Map</div>
+      <div class="topbar-row1">
+        <div class="brand">
+          <div class="brand-mark">Ω</div>
+          <div>
+            <div class="brand-title">lululemon 中国区 · SCM Charley 团队系统架构与数据流全景</div>
+            <div class="brand-sub">基于 Jacky Zhong 架构讲解视频整理 · 全中文解读每个 Portal / 中台 / 外部系统之间传什么数据</div>
+          </div>
+        </div>
+        <div class="legend-inline">
+          <span class="legend-item"><span class="node-kind kind-portal" style="margin:0">Portal 门户</span> 业务/店员操作端</span>
+          <span class="legend-item"><span class="node-kind kind-core" style="margin:0">核心中台</span> 订单/主数据/集成</span>
+          <span class="legend-item"><span class="node-kind kind-engine" style="margin:0">计算引擎</span> 库存/产能/优先级算法</span>
+          <span class="legend-item" style="color:var(--up-blue)">━━▶ 蓝色：谁传数据给它（上游输入）</span>
+          <span class="legend-item" style="color:var(--down-green)">━━▶ 绿色：它传数据给谁（下游输出）</span>
         </div>
       </div>
-      <nav class="nav-tabs" role="tablist">
-        <button class="nav-tab active" data-tab="map">System Map</button>
-        <button class="nav-tab" data-tab="flows">6 Core Data Flows</button>
-        <button class="nav-tab" data-tab="org">Org &amp; Ownership</button>
-        <button class="nav-tab" data-tab="matrix">App Matrix</button>
-      </nav>
+
+      <div class="tablist" role="tablist" aria-label="架构视图切换">
+        <button type="button" role="tab" class="tab-btn" id="tabbtn-canvas" aria-selected="true" data-target="panel-canvas">1. 全景架构连线图（点选看上下游数据流）</button>
+        <button type="button" role="tab" class="tab-btn" id="tabbtn-portals" aria-selected="false" data-target="panel-portals">2. Portal ⇄ Portal 双向数据流详解（5大业务专线）</button>
+        <button type="button" role="tab" class="tab-btn" id="tabbtn-org" aria-selected="false" data-target="panel-org">3. Charley 团队 5 大域与跨团队分工</button>
+        <button type="button" role="tab" class="tab-btn" id="tabbtn-table" aria-selected="false" data-target="panel-table">4. 全部 38 个系统与接口总表</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- KPI Strip -->
-    <section class="kpi-strip">
-      <div class="kpi-card">
-        <div class="kpi-label">Charley Domains</div>
-        <div class="kpi-value">5</div>
-        <div class="kpi-note">Omni · Supply Chain · Product · Corp · Ops</div>
+    <div class="guide-banner">
+      <div class="guide-text">
+        <strong>一分钟看懂 Charley 团队管什么：</strong>
+        Charley 团队承接了<strong>电商 (OMS)</strong> 与<strong>门店 (POS)</strong> 之后的所有核心供应链闭环——包含 <strong>商品主数据与调价 (Aki)</strong>、<strong>季前买货与季中配补调 6 大 Portal (Min)</strong>、<strong>全渠道履约中台 OFP 与门店发货/运输追踪 Portal (Alice)</strong>、<strong>企业法务报销财务系统 (Lina)</strong> 以及 <strong>生产运维门禁 (Ryan)</strong>。
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Core Systems Mapped</div>
-        <div class="kpi-value" id="kpi-systems">38</div>
-        <div class="kpi-note">Charley + Digital / Retail / Global / 3P</div>
+      <div class="guide-stats">
+        <span class="stat-chip"><b>5</b>大业务域</span>
+        <span class="stat-chip"><b>14</b>个核心业务 Portal</span>
+        <span class="stat-chip"><b>38</b>个关联系统</span>
+        <span class="stat-chip"><b>62</b>条上下游数据流</span>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Integration Links</div>
-        <div class="kpi-value" id="kpi-links">54</div>
-        <div class="kpi-note">Click any system to trace upstream/downstream</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Architecture Gate</div>
-        <div class="kpi-value">Deng → Du</div>
-        <div class="kpi-note">Yuzong Deng (Omni) → David Du (CN Arch)</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Data &amp; BI Rule</div>
-        <div class="kpi-value">Data Lake</div>
-        <div class="kpi-note">Azure Databricks → Guanyuan BI (No Prod DB query)</div>
-      </div>
-    </section>
+    </div>
 
-    <!-- TAB 1: SYSTEM MAP -->
-    <section id="tab-map" class="tab-panel active">
-      <div class="toolbar">
-        <div class="pill-group" id="domain-filters">
-          <button class="filter-pill active" data-domain="all">All Domains</button>
-          <button class="filter-pill" data-domain="omni"><span class="dot" style="background:var(--omni)"></span>Omni (Alice)</button>
-          <button class="filter-pill" data-domain="sc"><span class="dot" style="background:var(--sc)"></span>Supply Chain / MDM (Aki)</button>
-          <button class="filter-pill" data-domain="product"><span class="dot" style="background:var(--product)"></span>Product / MP&amp;A (Min)</button>
-          <button class="filter-pill" data-domain="corp"><span class="dot" style="background:var(--corp)"></span>Corp (Lina)</button>
-          <button class="filter-pill" data-domain="external"><span class="dot" style="background:var(--ext)"></span>Cross-Team / Global / 3P</button>
+    <!-- PANEL 1: VISUAL ARCHITECTURE CANVAS WITH SVG ARROWS -->
+    <section id="panel-canvas" role="tabpanel" aria-labelledby="tabbtn-canvas">
+      <div class="controls-bar">
+        <div class="btn-group" id="line-mode-btns">
+          <span style="font-size:12.5px;font-weight:700;color:var(--text-secondary);margin-right:4px;">连线显示模式：</span>
+          <button type="button" class="mode-btn red-active" data-linemode="selected">智能聚焦（点击任意系统显示连线+传输内容）</button>
+          <button type="button" class="mode-btn" data-linemode="portals">显示全部 Portal ⇄ Portal 连线</button>
+          <button type="button" class="mode-btn" data-linemode="all">显示全量 62 条架构连线</button>
+          <button type="button" class="mode-btn" id="btn-clear-sel">取消高亮</button>
         </div>
-        <div class="search-box">
-          <span class="search-icon">⌕</span>
-          <input type="text" id="map-search" placeholder="Filter systems (e.g. OFP, OMS, WMS, SSSE)..." />
+
+        <div class="btn-group" id="quick-focus-btns">
+          <span style="font-size:12px;color:var(--text-muted);">快速看关键 Portal：</span>
+          <button type="button" class="mode-btn" data-focus="ofp">OFP 履约中台</button>
+          <button type="button" class="mode-btn" data-focus="omni-portal">Omni Portal (门店发货)</button>
+          <button type="button" class="mode-btn" data-focus="dc-to-store">DC to Store (仓到店)</button>
+          <button type="button" class="mode-btn" data-focus="price-portal">Price Portal (调价)</button>
+          <button type="button" class="mode-btn" data-focus="preseason">Preseason (季前选品)</button>
         </div>
       </div>
 
-      <div class="map-workspace">
-        <div class="map-canvas">
-          <div class="map-hint">
-            <span>Click any system card to highlight <strong style="color:#2563EB">Upstream Inputs</strong> and <strong style="color:#059669">Downstream Outputs</strong>.</span>
-            <button id="clear-selection" style="border:1px solid var(--border);background:#fff;padding:4px 10px;border-radius:6px;font-size:11.5px;cursor:pointer;">Reset Highlight</button>
+      <div class="arch-layout">
+        <div class="diagram-scroll" id="diagram-scroll">
+          <div class="diagram-board" id="diagram-board">
+            <svg id="svg-overlay" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#94A3B8" />
+                </marker>
+                <marker id="arrow-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1D4ED8" />
+                </marker>
+                <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#047857" />
+                </marker>
+              </defs>
+              <g id="svg-lines-group"></g>
+            </svg>
+            <div class="line-labels-layer" id="line-labels-layer"></div>
+
+            <!-- TIER 1: UPSTREAM GLOBAL & FRONTEND CHANNELS -->
+            <div class="tier-row tier-2col">
+              <div class="zone-box zone-ext">
+                <div class="zone-header">
+                  <div class="zone-title"><span class="dot" style="background:var(--ext)"></span>① 全球源头系统（Global 总部主数据 / 企划 / RFID）</div>
+                  <span class="zone-owner">Global Azure / SaaS</span>
+                </div>
+                <div class="nodes-wrap" id="zone-global"></div>
+              </div>
+
+              <div class="zone-box zone-ext">
+                <div class="zone-header">
+                  <div class="zone-title"><span class="dot" style="background:var(--ext)"></span>② 前端消费渠道与门店收银（Digital 电商 &amp; Retail 零售）</div>
+                  <span class="zone-owner">James Chen · Jany Li</span>
+                </div>
+                <div class="nodes-wrap" id="zone-frontend"></div>
+              </div>
+            </div>
+
+            <!-- TIER 2: CHARLEY CORE (SC/MDM + OMNI HUB + MP&A PORTALS) -->
+            <div class="tier-row tier-3col">
+              <div class="zone-box zone-sc">
+                <div class="zone-header">
+                  <div class="zone-title"><span class="dot" style="background:var(--sc)"></span>③ 供应链主数据与算法引擎域（Charley · Aki Zhu）</div>
+                  <span class="zone-owner">Aki Zhu 团队</span>
+                </div>
+                <div class="nodes-wrap" id="zone-sc"></div>
+              </div>
+
+              <div class="zone-box zone-omni">
+                <div class="zone-header">
+                  <div class="zone-title"><span class="dot" style="background:var(--omni)"></span>④ 全渠道履约核心与运营/门店 Portal（Charley · Alice Lang）</div>
+                  <span class="zone-owner">Alice Lang 团队</span>
+                </div>
+                <div class="nodes-wrap hub-layout" id="zone-omni"></div>
+              </div>
+
+              <div class="zone-box zone-product">
+                <div class="zone-header">
+                  <div class="zone-title"><span class="dot" style="background:var(--product)"></span>⑤ 商品企划与门店配补调 Portal 群（Charley · Min Yang）</div>
+                  <span class="zone-owner">Min Yang 团队</span>
+                </div>
+                <div class="nodes-wrap" id="zone-product"></div>
+              </div>
+            </div>
+
+            <!-- TIER 3: 3P WAREHOUSE/LOGISTICS + CORP PORTALS -->
+            <div class="tier-row tier-2col">
+              <div class="zone-box zone-ext">
+                <div class="zone-header">
+                  <div class="zone-title"><span class="dot" style="background:var(--ext)"></span>⑥ 下游三方大仓、隐私云打印与快递承运商（3P 仓储物流执行层）</div>
+                  <span class="zone-owner">昆山 / 广州 / 武汉三仓 &amp; 快递</span>
+                </div>
+                <div class="nodes-wrap" id="zone-3p"></div>
+              </div>
+
+              <div class="zone-box zone-corp">
+                <div class="zone-header">
+                  <div class="zone-title"><span class="dot" style="background:var(--corp)"></span>⑦ 企业职能与业财法务 Portal 群（Charley · Lina Qi）</div>
+                  <span class="zone-owner">Lina Qi 团队</span>
+                </div>
+                <div class="nodes-wrap" id="zone-corp"></div>
+              </div>
+            </div>
+
+            <!-- TIER 4: FOUNDATION (ORDER HUB, DATA LAKE, DEVOPS, RYAN OPS) -->
+            <div class="tier-row tier-1col">
+              <div class="zone-box zone-ops">
+                <div class="zone-header">
+                  <div class="zone-title"><span class="dot" style="background:var(--ops)"></span>⑧ 集团订单总线、数据湖 BI 报表底座与生产运维门禁（跨团队底座 + Charley · Ryan Xu Ops）</div>
+                  <span class="zone-owner">Ian Wang · Kano · David Du · Ryan Xu</span>
+                </div>
+                <div class="nodes-wrap" style="grid-template-columns: repeat(4, minmax(0, 1fr));" id="zone-foundation"></div>
+              </div>
+            </div>
           </div>
-          <div id="lanes-container"></div>
         </div>
 
-        <aside class="inspector" id="inspector">
-          <div class="inspector-tag" style="background:var(--lulu-red-soft);color:var(--lulu-red);">System Inspector</div>
-          <h3 id="ins-title">Select a System</h3>
-          <p class="inspector-desc" id="ins-desc">Click any node in the architecture map to inspect its owner, domain, upstream data sources, downstream consumers, and operational notes.</p>
-          <div class="inspector-meta" id="ins-meta" style="display:none;">
-            <div><div class="meta-k">Domain</div><div class="meta-v" id="ins-domain">-</div></div>
-            <div><div class="meta-k">Owner / Lead</div><div class="meta-v" id="ins-owner">-</div></div>
-            <div><div class="meta-k">Hosting / Type</div><div class="meta-v" id="ins-type">-</div></div>
-            <div><div class="meta-k">Team</div><div class="meta-v" id="ins-team">-</div></div>
+        <!-- RIGHT CHINESE DETAIL INSPECTOR -->
+        <aside class="inspector-card" id="inspector-card">
+          <div class="ins-badge-row" id="ins-badges"></div>
+          <div class="ins-title-cn" id="ins-cn">点击左侧任意 Portal 或系统</div>
+          <div class="ins-title-en" id="ins-en">Select any node</div>
+          <div class="ins-desc" id="ins-desc">点击画布中的卡片，画布会自动绘制该系统的所有上游输入（蓝线）与下游输出（绿线），并在连线上直接标注传输的中文业务数据。</div>
+
+          <div class="ins-meta-grid">
+            <div class="meta-box">
+              <div class="meta-label">所属业务域</div>
+              <div class="meta-val" id="ins-domain">-</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">负责人 (Owner / TL)</div>
+              <div class="meta-val" id="ins-owner">-</div>
+            </div>
           </div>
-          <div class="conn-section" id="ins-up-wrap" style="display:none;">
-            <div class="conn-title">Upstream Inputs (← From)</div>
-            <div class="conn-list" id="ins-up"></div>
+
+          <div id="ins-up-block">
+            <div class="flow-group-title" style="color:var(--up-blue)">
+              <span>📥 上游输入（谁把什么数据传给它）</span>
+              <span id="ins-up-count" class="mono"></span>
+            </div>
+            <div class="flow-card-list" id="ins-up-list"></div>
           </div>
-          <div class="conn-section" id="ins-down-wrap" style="display:none;">
-            <div class="conn-title">Downstream Outputs (→ To)</div>
-            <div class="conn-list" id="ins-down"></div>
+
+          <div id="ins-down-block">
+            <div class="flow-group-title" style="color:var(--down-green)">
+              <span>📤 下游输出（它把什么数据传给谁）</span>
+              <span id="ins-down-count" class="mono"></span>
+            </div>
+            <div class="flow-card-list" id="ins-down-list"></div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- TAB 2: 6 CORE DATA FLOWS -->
-    <section id="tab-flows" class="tab-panel">
-      <div class="flow-grid">
-        <div class="flow-menu" id="flow-menu"></div>
-        <div class="flow-detail" id="flow-detail"></div>
-      </div>
+    <!-- PANEL 2: PORTAL-TO-PORTAL DATA FLOW CHAINS -->
+    <section id="panel-portals" role="tabpanel" aria-labelledby="tabbtn-portals" hidden="until-found">
+      <div id="portal-chains-container"></div>
     </section>
 
-    <!-- TAB 3: ORG & OWNERSHIP -->
-    <section id="tab-org" class="tab-panel">
-      <h2 style="font-size:18px;margin-bottom:14px;">Charley Team · 5 Functional Domains (Under John Zhang)</h2>
-      <div class="org-grid" id="charley-org-grid"></div>
-
-      <h2 style="font-size:18px;margin:26px 0 14px;">Key Cross-Team Counterparts &amp; Governance</h2>
-      <div class="org-grid" id="peer-org-grid"></div>
+    <!-- PANEL 3: ORG & OWNERSHIP -->
+    <section id="panel-org" role="tabpanel" aria-labelledby="tabbtn-org" hidden="until-found">
+      <h2 style="font-size:17px;margin-bottom:12px;">Charley 团队下辖 5 大业务域与人员分工（汇报给 John Zhang）</h2>
+      <div class="org-grid" id="org-charley"></div>
+      <h2 style="font-size:17px;margin:24px 0 12px;">紧密协同的兄弟团队与架构门禁负责人</h2>
+      <div class="org-grid" id="org-peers"></div>
     </section>
 
-    <!-- TAB 4: APP MATRIX -->
-    <section id="tab-matrix" class="tab-panel">
-      <div class="toolbar">
-        <div style="font-size:13px;color:var(--text-secondary);">Complete inventory of Charley Team applications and external integration endpoints.</div>
-        <div class="search-box">
-          <span class="search-icon">⌕</span>
-          <input type="text" id="matrix-search" placeholder="Search by app, owner, upstream, or note..." />
-        </div>
+    <!-- PANEL 4: FULL SYSTEM MATRIX TABLE -->
+    <section id="panel-table" role="tabpanel" aria-labelledby="tabbtn-table" hidden="until-found">
+      <div class="controls-bar">
+        <div style="font-size:13.5px;font-weight:600;color:var(--text-secondary);">支持搜索任意 Portal 名称、负责人、传输单据（如“吊牌”、“退仓”、“SFS”、“锁单”）：</div>
+        <input type="search" id="table-search" placeholder="输入关键词过滤系统或数据流..." style="padding:8px 14px;border:1px solid var(--border);border-radius:9px;min-width:280px;font-size:13px;" />
       </div>
-      <div class="table-wrap">
+      <div tabindex="0" role="region" aria-label="全部系统与上下游数据流总表" class="table-wrapper">
         <table>
           <thead>
             <tr>
-              <th>System / Application</th>
-              <th>Domain</th>
-              <th>Owner / Team</th>
-              <th>Upstream Inputs</th>
-              <th>Downstream Outputs</th>
-              <th>Architecture &amp; Business Notes</th>
+              <th>系统 / Portal 名称</th>
+              <th>所属域与负责人</th>
+              <th>类型</th>
+              <th>📥 上游数据输入（来自哪 → 传什么）</th>
+              <th>📤 下游数据输出（去向哪 → 传什么）</th>
+              <th>大白话业务职责说明</th>
             </tr>
           </thead>
-          <tbody id="matrix-body"></tbody>
+          <tbody id="matrix-tbody"></tbody>
         </table>
       </div>
     </section>
   </main>
 
   <script>
+    // 38 Core Systems & Portals (Full Chinese + English + Zone assignment)
     const SYSTEMS = [
-      // OMNI DOMAIN (Alice Lang)
-      { id: 'ofp', name: 'Omni Fulfillment Platform (OFP)', short: '4 Core Modules · Omni Hub', domain: 'omni', domainLabel: 'Omni (Alice Lang)', owner: 'Alice Lang / Yuzong Deng / Kimi Zou', team: 'Charley · Omni', type: 'Core Platform (CN)', desc: 'Central China omni fulfillment hub with 4 core modules: Inventory Mgmt, Fulfillment Order Mgmt, Return Order Mgmt, and Fulfillment & Return Routing.' },
-      { id: 'omni-portal', name: 'Omni Portal', short: 'Ship-from-Store UI', domain: 'omni', domainLabel: 'Omni (Alice Lang)', owner: 'Shuai Li / Alice Lang', team: 'Charley · Omni', type: 'Store Web Portal', desc: 'Store-facing fulfillment portal for Ship-from-Store (SFS) picking, packing, waybill printing, and store return handling.' },
-      { id: 'omni-op-portal', name: 'Omni Operation Portal', short: 'Config, Routing & Blacklists', domain: 'omni', domainLabel: 'Omni (Alice Lang)', owner: 'Alice Lang / Ops & Business', team: 'Charley · Omni', type: 'Admin Config Portal', desc: 'Controls store operating hours, promo switches, SKU blacklists, fulfillment/return routing rules, and operational overrides for OFP.' },
-      { id: 'iss', name: 'ISS (Integration Shared Service)', short: 'WMS & 3P Integration Bus', domain: 'omni', domainLabel: 'Omni (Alice Lang)', owner: 'Yue Wu (TL) / Danyang Liu (BA)', team: 'Charley · Omni', type: 'Integration Middleware', desc: 'Integration Shared Service connecting OFP with 3P WMS Proxy / DC Integration (Kunshan, Guangzhou, Wuhan) and logistics gateways.' },
-      { id: 'transport-portal', name: 'Transportation Portal', short: 'To-B ETA / ATA Tracking', domain: 'omni', domainLabel: 'Omni (Alice Lang)', owner: 'Alice Lang / Omni Team', team: 'Charley · Omni', type: 'Logistics Portal', desc: 'Tracks To-B shipments (DC-to-Store, store transfers) including Estimated Time of Arrival (ETA) and Actual Time of Arrival (ATA).' },
-      { id: 'sample-hub', name: 'Sample Hub Inventory Mgmt', short: 'Cainiao Sample Warehouse', domain: 'omni', domainLabel: 'Omni (Alice Lang)', owner: 'Alice Lang / Omni Team', team: 'Charley · Omni', type: 'Inventory Module', desc: 'Manages sample inventory held in Cainiao warehouse, integrating with Digital Sample Portal for marketing/PR sample fulfillment.' },
+      // ZONE: GLOBAL
+      { id: 'global-plm', zone: 'zone-global', kind: 'ext', kindLabel: '全球源头', cn: '全球商品研发与图片库', en: 'Global PLM & CN DAM', brief: '源头款式属性 + 中国本地商品图片', domain: 'Global 全球系统', owner: 'Global Tech', desc: '商品诞生的源头：Global PLM 提供款号、颜色、尺码、面料等研发属性；CN DAM 提供中国区本地化的商品展示图片素材，统一汇入中国区 MDM 主数据平台。' },
+      { id: 'global-rms', zone: 'zone-global', kind: 'ext', kindLabel: '全球ERP', cn: '全球核心零售 ERP', en: 'Global RMS (Azure)', brief: '全球SKU/门店主档 & 接收中国销售流水', domain: 'Global 全球系统', owner: 'Global Tech', desc: '部署在 Global Azure 上的全球核心零售管理系统（System of Record）。向下游中国 MDM 下发全球 SKU/成本/门店主档，并通过 Order Hub 回收中国区全渠道（门店+电商）销售流水 Poslog。' },
+      { id: 'anaplan', zone: 'zone-global', kind: 'ext', kindLabel: '全球企划', cn: '全球财务与买货企划平台', en: 'Global Anaplan', brief: '买货预算 + 门店业绩与产能目标', domain: 'Global 全球系统', owner: 'Global Planning', desc: '全球商品财务企划 SaaS。为中国区 Preseason 季前选品门户提供未来 3 个季度的买货预算，为门店产能引擎提供业绩基线；无 API 的报表由 Corp 域 RPA 机器人自动抓取。' },
+      { id: 'id-cloud', zone: 'zone-global', kind: 'ext', kindLabel: '全球RFID', cn: '门店 RFID 库存盘点云', en: 'iD Cloud (Global Azure)', brief: '门店 RFID 扫码实盘库存同步', domain: 'Global / Omni', owner: 'Global / Alice Lang', desc: '部署在 Global Azure 的全球 RFID 盘点云平台。门店用 RFID 枪盘点后，精准的门店实物库存同步至中国区 OFP 库存模块。' },
 
-      // SUPPLY CHAIN / MDM DOMAIN (Aki Zhu)
-      { id: 'mdm', name: 'MDM (Master Data Mgmt)', short: 'Product, Store & Price Master', domain: 'sc', domainLabel: 'Supply Chain (Aki Zhu)', owner: 'Yao Yang (PM) / Zhihao Zhang (TL)', team: 'Charley · Supply Chain', type: 'Master Data Hub', desc: 'Central China Master Data Management hub ingesting Global PLM, CN DAM, and Global RMS to distribute clean SKU, store, and price master data.' },
-      { id: 'price-portal', name: 'Price Portal', short: 'Markdown & Hangtag Trigger', domain: 'sc', domainLabel: 'Supply Chain (Aki Zhu)', owner: 'Aki Zhu / Yao Yang', team: 'Charley · Supply Chain', type: 'Pricing Engine', desc: 'Manages future prices and markdowns; triggers WMS hangtag reprint workflows 2 weeks ahead of price effective dates.' },
-      { id: 'ssse', name: 'WOS Calculation Engine (<SSSE>)', short: '150%-200% Virtual Exposure', domain: 'sc', domainLabel: 'Supply Chain (Aki Zhu)', owner: 'Aki Zhu / Zhihao Zhang', team: 'Charley · Supply Chain', type: 'Calculation Engine', desc: 'Calculates Weeks of Supply (WOS) and safety stock buffers, enabling 150%-200% One Inventory virtual exposure to OMS/EC channels.' },
-      { id: 'capacity-engine', name: 'Store Omni Capacity Engine', short: 'Anaplan + WOS Retention', domain: 'sc', domainLabel: 'Supply Chain (Aki Zhu)', owner: 'Aki Zhu / Kevin Zhang', team: 'Charley · Supply Chain', type: 'Calculation Engine', desc: 'Combines Anaplan targets and WOS retention rules to cap each retail store’s daily Ship-from-Store fulfillment capacity.' },
-      { id: 'dc-priority', name: 'DC Priority Calculation Engine', short: 'P1/P2 & BOH/FOH Tags', domain: 'sc', domainLabel: 'Supply Chain (Aki Zhu)', owner: 'Aki Zhu / Zhihao Zhang', team: 'Charley · Supply Chain', type: 'Calculation Engine', desc: 'Computes P1/P2 shipping priority and Back-of-House (BOH) / Front-of-House (FOH) box tags for DC-to-store replenishment.' },
+      // ZONE: FRONTEND (DIGITAL & RETAIL)
+      { id: 'ec-channels', zone: 'zone-frontend', kind: 'ext', kindLabel: '消费者端', cn: '全渠道电商前台矩阵', en: 'EC Channels (Tmall/JD/抖音/微信/官网)', brief: '消费者下单、退货申请与可售库存展示', domain: 'Digital 电商团队', owner: 'James Chen', desc: '涵盖天猫、京东、拼多多、抖音、小红书、微信小店/小程序、中国官网及 All Store Portal。展示由 SSSE 算出的虚拟共享库存，并将消费者订单送入 OMS。' },
+      { id: 'oms', zone: 'zone-frontend', kind: 'core', kindLabel: '电商核心', cn: '电商订单管理系统', en: 'OMS (Order Mgmt System)', brief: '支付校验 + 约2小时锁单期 → 下发履约单', domain: 'Digital 电商团队', owner: 'James Chen', desc: '电商订单中枢：校验消费者付款后，保留约 2 小时锁单窗口（允许改地址或秒退），锁单结束后通过 Adapter 将正式履约单（Fulfillment Order）下发给 Charley 团队的 OFP。' },
+      { id: 'sample-portal', zone: 'zone-frontend', kind: 'portal', kindLabel: 'Portal 门户', cn: '市场/PR 样衣申请门户', en: 'Sample Portal', brief: '市场部线上申请样衣借用与寄送', domain: 'Digital 电商团队', owner: 'James Chen', desc: '供市场营销、PR、拍摄团队在线提交样衣领用申请的门户，生成的样衣出库单直接流转到 Charley 团队的菜鸟样衣仓管理模块（Sample Hub）。' },
+      { id: 'xstore', zone: 'zone-frontend', kind: 'ext', kindLabel: '门店POS', cn: '门店收银 POS 与导购端', en: 'Xstore POS & MyLulu', brief: '线下门店扫码买单与店员导购', domain: 'Retail 零售团队', owner: 'Jany Li', desc: '线下门店收银机系统（C/S 架构）及店员手持导购应用 MyLulu，接收来自 Price Portal 的门店调价数据，并实时产生线下交易流水。' },
+      { id: 'xcenter-ucs', zone: 'zone-frontend', kind: 'core', kindLabel: '零售中台', cn: '零售网关与统一商业桥接', en: 'Xcenter (BFF) & UCS', brief: '汇总门店销售流水，打通 OFP 与 Order Hub', domain: 'Retail 零售团队', owner: 'Jany Li', desc: 'Xcenter 汇总各门店 Xstore 交易数据，再经 UCS（Unified Commerce Service）一分为二：库存扣减同步给 Charley 的 OFP，销售流水 Poslog 发送给 Order Hub。' },
 
-      // PRODUCT / MP&A DOMAIN (Min Yang)
-      { id: 'preseason', name: 'Preseason Assortment Portal', short: '3-Quarter Buying & Split', domain: 'product', domainLabel: 'Product / MP&A (Min Yang)', owner: 'Min Yang / Anthony Huang', team: 'Charley · Product', type: 'Planning Portal', desc: 'Supports 3-quarter preseason buying plans and channel/store assortment splitting using Anaplan inputs.' },
-      { id: 'pullback', name: 'Pullback Portal', short: 'Seasonal Store Returns', domain: 'product', domainLabel: 'Product / MP&A (Min Yang)', owner: 'Min Yang / Fiona He', team: 'Charley · Product', type: 'Allocation Portal', desc: 'Coordinates seasonal pullback from retail stores back to DCs, outlets, or overseas channels.' },
-      { id: 'dc-to-store', name: 'DC to Store Portal', short: '3x/Week Transfer & Receiving', domain: 'product', domainLabel: 'Product / MP&A (Min Yang)', owner: 'Min Yang / Jie Lu', team: 'Charley · Product', type: 'Store Replenishment', desc: 'Manages store receiving and 3x/week DC-to-store transfer checks and discrepancy reconciliation.' },
-      { id: 'aps', name: 'APS (In-Season Rebalance)', short: 'Assortment & Replenishment', domain: 'product', domainLabel: 'Product / MP&A (Min Yang)', owner: 'Min Yang / Benny Li (TL)', team: 'Charley · Product', type: 'Planning System', desc: 'Handles in-season assortment allocation and inventory rebalancing across DCs and stores.' },
-      { id: 'inv-eff', name: 'Inventory Efficiency Tool', short: 'Stock Health Analytics', domain: 'product', domainLabel: 'Product / MP&A (Min Yang)', owner: 'Min Yang / Jessie Yan', team: 'Charley · Product', type: 'Analytics Tool', desc: 'Evaluates store and DC inventory efficiency, sell-through, and stock-to-sales alignment.' },
-      { id: 's2s', name: 'Store-to-Store Rebalance', short: 'Inter-Store Stock Transfer', domain: 'product', domainLabel: 'Product / MP&A (Min Yang)', owner: 'Min Yang / MP&A Team', team: 'Charley · Product', type: 'Allocation Tool', desc: 'Transfers slow-moving or fragmented sizes between retail stores to maximize full-price sell-through.' },
+      // ZONE: SUPPLY CHAIN & MDM (AKI ZHU)
+      { id: 'mdm', zone: 'zone-sc', kind: 'core', kindLabel: '主数据中台', cn: '中国区主数据管理平台', en: 'MDM (Master Data Mgmt)', brief: '汇聚全球款色/图片/门店，分发全系统', domain: 'Supply Chain 供应链域', owner: 'Aki Zhu / Yao Yang / Zhihao Zhang', desc: '中国区商品与门店数据的“唯一真值源”：整合 Global PLM、CN DAM、Global RMS 数据，清洗后向 Price Portal、Preseason 选品门户、APS、OFP、OMS 分发标准商品主数据。' },
+      { id: 'price-portal', zone: 'zone-sc', kind: 'portal', kindLabel: 'Portal 门户', cn: '价格与折扣管理门户', en: 'Price Portal', brief: '制定吊牌价/打折价，提前2周触发大仓换吊牌', domain: 'Supply Chain 供应链域', owner: 'Aki Zhu / Yao Yang', desc: '商品定价与 Markdown 打折操作门户！关键联动：每当配置未来降价，会【提前 2 周】自动向大仓 WMS 发送重打吊牌（Hangtag Reprint）任务，并同步变价给门店 POS 与电商 OMS。' },
+      { id: 'ssse', zone: 'zone-sc', kind: 'engine', kindLabel: '计算引擎', cn: '周销比与虚拟库存引擎', en: 'WOS Engine (<SSSE>)', brief: '算出150%~200%全渠道虚拟共享库存池', domain: 'Supply Chain 供应链域', owner: 'Aki Zhu / Zhihao Zhang', desc: '基于 OFP 实时大仓+门店实物库存，计算周销比（WOS）与安全库存缓冲，向 OMS 暴露 150%~200% 的 One Inventory 虚拟共享库存池，最大化线上可售率。' },
+      { id: 'capacity-engine', zone: 'zone-sc', kind: 'engine', kindLabel: '计算引擎', cn: '门店全渠道接单产能引擎', en: 'Store Omni Capacity Engine', brief: '控制每家门店每天最多接多少线上发货单', domain: 'Supply Chain 供应链域', owner: 'Aki Zhu / Kevin Zhang', desc: '结合 Anaplan 门店销售目标与 SSSE 的周销比留存规则，算出每家门店每日可承受的 SFS（门店发快递）单量上限，传给 Omni Operation Portal 与 OFP，防止店员忙不过来或热门款被线上抢光。' },
+      { id: 'dc-priority', zone: 'zone-sc', kind: 'engine', kindLabel: '计算引擎', cn: '大仓发货优先级计算引擎', en: 'DC Priority Calculation Engine', brief: '生成 P1/P2 紧急度与 BOH(后仓)/FOH(前场) 箱贴', domain: 'Supply Chain 供应链域', owner: 'Aki Zhu / Zhihao Zhang', desc: '根据门店缺货紧急度，为大仓发往门店的补货箱自动打上 P1/P2 发货优先级，以及 FOH（到店直接拆箱陈列上墙）或 BOH（进门店后仓备货）标签，下发给 DC to Store 门户与大仓 WMS。' },
 
-      // CORP DOMAIN (Lina Qi)
-      { id: 'helios', name: 'Helios', short: 'Expense & T&E (Private Deploy)', domain: 'corp', domainLabel: 'Corp (Lina Qi)', owner: 'Lina Qi / Iris Jin', team: 'Charley · Corp', type: 'Private Deployment', desc: 'Enterprise expense & reimbursement platform (private China deployment) integrated with BestSign, Kingdee, and Finance.' },
-      { id: 'bestsign', name: 'BestSign (上上签)', short: 'E-Signature SaaS', domain: 'corp', domainLabel: 'Corp (Lina Qi)', owner: 'Lina Qi / Yujie Chai', team: 'Charley · Corp', type: 'SaaS', desc: 'Electronic contract signing SaaS integrated with Legal Hub and Helios.' },
-      { id: 'kingdee', name: 'Kingdee (金蝶)', short: 'China Finance / ERP SaaS', domain: 'corp', domainLabel: 'Corp (Lina Qi)', owner: 'Nina Ye / Iris Jin', team: 'Charley · Corp', type: 'SaaS ERP', desc: 'China statutory accounting and ERP system receiving expense/invoice feeds from Helios and financial adapters.' },
-      { id: 'legal-hub', name: 'Legal Hub', short: 'Contract & Legal Workflow', domain: 'corp', domainLabel: 'Corp (Lina Qi)', owner: 'Yujie Chai', team: 'Charley · Corp', type: 'Corp App', desc: 'Internal legal review and contract lifecycle portal connected to BestSign.' },
-      { id: 'asset-prot', name: 'Asset Protection Portal', short: 'LP & Shrinkage Tracking', domain: 'corp', domainLabel: 'Corp (Lina Qi)', owner: 'Jiang Shu / Qingquan Lin', team: 'Charley · Corp', type: 'Corp App', desc: 'Loss prevention, store audit, and shrinkage case management.' },
-      { id: 'rpa', name: 'RPA Automation', short: 'Global Anaplan Bridge', domain: 'corp', domainLabel: 'Corp (Lina Qi)', owner: 'Cindy Zhang / Iris Jin', team: 'Charley · Corp', type: 'RPA Bot', desc: 'Robotic Process Automation pulling data from Global Anaplan when direct APIs are unavailable, plus finance reconciliations.' },
+      // ZONE: OMNI (ALICE LANG)
+      { id: 'ofp', zone: 'zone-omni', isHub: true, kind: 'core', kindLabel: '全渠道核心中台', cn: 'OFP 全渠道履约核心中台（含库存 / 履约单 / 退货单 / 智能路由 4 大模块）', en: 'Omni Fulfillment Platform (OFP)', brief: '承上启下的心脏：统管全国大仓+门店一盘货库存、B2C寻源分单、B2B调拨退仓与退货路由', domain: 'Omni 全渠道履约域', owner: 'Alice Lang / Yuzong Deng / Kimi Zou', desc: 'Charley 团队最核心的中台枢纽！内含 4 大模块：①库存中心（汇聚三仓+全国门店+RFID库存）、②履约单中心（承接OMS订单与MP&A调拨单）、③退货单中心、④智能寻源路由（决定由哪个大仓还是哪家门店发货）。' },
+      { id: 'omni-op-portal', zone: 'zone-omni', kind: 'portal', kindLabel: 'Portal 门户', cn: '全渠道运营策略配置门户', en: 'Omni Operation Portal', brief: '配门店营业时间、大促开关、黑名单与分单规则', domain: 'Omni 全渠道履约域', owner: 'Alice Lang / 运营业务方', desc: '业务运营人员的“遥控器”门户：配置全国各门店营业时间、大促截单开关、禁发 SKU 黑名单、分单与退货路由权重，并接收门店产能引擎阈值，实时控制 OFP 的分单决策。' },
+      { id: 'omni-portal', zone: 'zone-omni', kind: 'portal', kindLabel: 'Portal 门户', cn: '门店履约操作门户（店员端）', en: 'Omni Portal (Ship-from-Store)', brief: '店员接线上单拣货打单、门店退货、店间调出打包', domain: 'Omni 全渠道履约域', owner: 'Shuai Li / Alice Lang', desc: '全国零售门店店员日常使用的网页/终端门户！接收 OFP 派发的 ①SFS 门店发快递任务、②消费者退货到店签收、③店间调拨(S2S)与季末退仓(Pullback)打包任务，并调用云打印打加密快递单。' },
+      { id: 'iss', zone: 'zone-omni', kind: 'core', kindLabel: '集成网关', cn: 'ISS 仓储物流集成共享服务', en: 'ISS (Integration Shared Service)', brief: '打通 OFP/价格门户 与 顺丰/DHL 三方大仓 WMS', domain: 'Omni 全渠道履约域', owner: 'Yue Wu (TL) / Danyang Liu (BA)', desc: '连接内部业务系统与外部三方仓库 WMS（昆山/广州/武汉）的标准化集成中间件（含 WMS Proxy 与 DC Integration），双向转换出入库指令与实绩库存回执。' },
+      { id: 'transport-portal', zone: 'zone-omni', kind: 'portal', kindLabel: 'Portal 门户', cn: 'To-B 干线运输追踪门户', en: 'Transportation Portal', brief: '追踪仓发店/店调店的预计到达(ETA)与实际到达(ATA)', domain: 'Omni 全渠道履约域', owner: 'Alice Lang 团队', desc: '专门追踪 To-B 整箱干线物流（大仓发门店、门店调门店、门店退大仓）的门户：采集大仓发运时间与承运商在途轨迹，向 DC to Store 门户和门店同步预计到货(ETA)与实际到货(ATA)。' },
+      { id: 'sample-hub', zone: 'zone-omni', kind: 'core', kindLabel: '样衣库存', cn: '菜鸟样衣仓管理模块', en: 'Sample Hub Inventory Mgmt', brief: '对接 Sample Portal 门户，管控菜鸟样衣仓出入库', domain: 'Omni 全渠道履约域', owner: 'Alice Lang 团队', desc: '专门管理存放在菜鸟仓库中的市场/PR 样衣实物库存，接收前端 Sample Portal 门户下发的借样申请单，通过 ISS 下发菜鸟仓发货并追踪归还。' },
 
-      // OPS & GOVERNANCE (Ryan Xu)
-      { id: 'ops-gov', name: 'Ops Handover & L1.5/L2', short: 'Ryan Xu Gatekeeping', domain: 'ops', domainLabel: 'Ops (Ryan Xu)', owner: 'Ryan Xu / Jenny / Jiarui Yang / Jacky Zhong', team: 'Charley · Ops', type: 'Operations & Runbook', desc: 'Mandatory Handover gatekeeper for all Charley projects; runs L1.5/L2 production support alongside DevOps.' },
+      // ZONE: PRODUCT / MP&A (MIN YANG)
+      { id: 'preseason', zone: 'zone-product', kind: 'portal', kindLabel: 'Portal 门户', cn: '季前选品与分货企划门户', en: 'Preseason Assortment Portal', brief: '提前3个季度规划买货量及电商/各店首铺配比', domain: 'Product 商品企划域 (MP&A)', owner: 'Min Yang / Anthony Huang', desc: '商品买手（Merchandising）在开季前 3 个季度使用的门户：承接 Anaplan 买货预算与 MDM 款色信息，拆解出全渠道及各等级门店的首铺选品清单，输出给季中 APS 系统。' },
+      { id: 'inv-eff', zone: 'zone-product', kind: 'portal', kindLabel: 'Portal 工具', cn: '库存健康度与效率分析工具', en: 'Inventory Efficiency Tool', brief: '诊断各店断码率、售罄率，驱动补货与调拨', domain: 'Product 商品企划域 (MP&A)', owner: 'Min Yang / Jessie Yan', desc: '商品运营分析门户：监控大仓与各门店的库销比、齐码率与滞销款，将诊断结果输入给 APS 季中补货、Store-to-Store 店间调拨和 Pullback 退仓门户。' },
+      { id: 'aps', zone: 'zone-product', kind: 'core', kindLabel: '配补货引擎', cn: 'APS 季中智能配补货系统', en: 'APS (In-Season Rebalance)', brief: '结合季前基线与实时销速，生成每周门店补货单', domain: 'Product 商品企划域 (MP&A)', owner: 'Min Yang / Benny Li (TL)', desc: '承接 Preseason 季前首铺计划、OFP 实时库存与库存效率工具诊断，自动计算季中各门店的补货需求，每周推送补货计划至 DC to Store 仓到店门户。' },
+      { id: 'dc-to-store', zone: 'zone-product', kind: 'portal', kindLabel: 'Portal 门户', cn: '仓到店配货与收货核对门户', en: 'DC to Store Portal', brief: '管控每周3次大仓发门店配货单 & 门店收货差异核对', domain: 'Product 商品企划域 (MP&A)', owner: 'Min Yang / Jie Lu', desc: '连接商品配货、大仓发运与门店收货的关键 Portal！接收 APS 每周 3 次补货计划与 DC Priority 箱贴，向 OFP/WMS 下发仓发店指令，并与 Transportation Portal 联动展示在途 ETA/ATA 及门店实收差异。' },
+      { id: 's2s', zone: 'zone-product', kind: 'portal', kindLabel: 'Portal 门户', cn: '店间调拨门户', en: 'Store-to-Store Rebalance', brief: '把A店卖不动的尺码调给缺货的B店', domain: 'Product 商品企划域 (MP&A)', owner: 'Min Yang / MP&A 团队', desc: '解决季中断码与区域冷热不均的门户：生成 A 店调往 B 店的店间移库单，下发至 OFP → A 店在 Omni Portal 拣货打包发出 → Transportation Portal 追踪在途 → B 店签收。' },
+      { id: 'pullback', zone: 'zone-product', kind: 'portal', kindLabel: 'Portal 门户', cn: '季末门店退仓门户', en: 'Pullback Portal', brief: '统筹门店过季尾货退回大仓、奥莱店或海外', domain: 'Product 商品企划域 (MP&A)', owner: 'Min Yang / Fiona He', desc: '换季清退操作门户：制定门店过季品退仓计划，生成退仓单下发给 OFP → 门店在 Omni Portal 装箱退回 → ISS 通知三方大仓 WMS 准备退仓入库或转运奥莱。' },
 
-      // CROSS-TEAM: DIGITAL (James Chen)
-      { id: 'ec-channels', name: 'EC Channels', short: 'Tmall, JD, PDD, Douyin, WeChat, Web', domain: 'external', domainLabel: 'Digital (James Chen)', owner: 'James Chen', team: 'Digital', type: 'Sales Channels', desc: 'Includes Tmall, JD, PDD, Douyin, Red Book, WeChat Mini Store/Program, Official Web Site, and All Store Portal.' },
-      { id: 'oms', name: 'OMS (Order Mgmt System)', short: 'Payment Check & 2h Lock', domain: 'external', domainLabel: 'Digital (James Chen)', owner: 'James Chen', team: 'Digital', type: 'Core Digital System', desc: 'Validates payment, holds ~2-hour order lock window for cancellation/edits, then dispatches Fulfillment Orders via Adapter to OFP.' },
-      { id: 'sample-portal', name: 'Sample Portal', short: 'PR / Marketing Sample Req', domain: 'external', domainLabel: 'Digital (James Chen)', owner: 'James Chen', team: 'Digital', type: 'Digital Portal', desc: 'Internal portal for requesting marketing/PR samples, fulfilled via Charley Sample Hub Inventory Mgmt (Cainiao).' },
+      // ZONE: 3P WAREHOUSE & LOGISTICS
+      { id: 'wms', zone: 'zone-3p', kind: 'ext', kindLabel: '三方大仓', cn: '三方大仓 WMS（昆山/广州/武汉）', en: '3P WMS (SF / DHL)', brief: '执行B2C发快递、B2B发门店、退货入库与提前换吊牌', domain: '3P 仓储物流合作方', owner: '顺丰 / DHL（经 ISS 对接）', desc: '中国区三大物流中心（昆山、广州、武汉）仓库系统。通过 ISS 接收 OFP 发货单、DC to Store 门店补货单、DC Priority 箱贴，并接收 Price Portal 提前 2 周下发的重打吊牌指令。' },
+      { id: 'cloud-print', zone: 'zone-3p', kind: 'ext', kindLabel: '隐私合规', cn: '隐私加密云打印平台', en: 'Cloud Printing Platform', brief: '将收件人手机号地址加密为 printData 打电子面单', domain: '物流共享服务 / 3P', owner: 'Logistics Shared Service', desc: '数据安全合规必经节点：对接青龙(京东)、顺丰管家、拼多多、菜鸟、字节云打印，将消费者明文隐私加密为 printData 密文面单，供大仓 WMS 与门店 Omni Portal 打印快递单。' },
+      { id: 'lsp', zone: 'zone-3p', kind: 'ext', kindLabel: '快递干线', cn: '快递与干线承运商矩阵', en: 'LSP (顺丰 / 京东 / EMS / 德邦 / RB)', brief: '执行 To-C 消费者派送与 To-B 门店干线运输', domain: '3P 物流承运商', owner: 'Logistics Gateway (to C / to B)', desc: '经物流智能路由（Logistics Smart Routing）分配承运商：To-C 快递送达消费者并回传签收状态给 OFP/OMS；To-B 干线将整箱货送达门店并回传 ETA/ATA 给 Transportation Portal。' },
 
-      // CROSS-TEAM: RETAIL (Jany Li)
-      { id: 'xstore', name: 'Xstore (POS)', short: 'C/S Store POS + MyLulu', domain: 'external', domainLabel: 'Retail (Jany Li)', owner: 'Jany Li', team: 'Retail', type: 'Store Client/Server', desc: 'In-store Point of Sale (C/S architecture) paired with MyLulu clienteling app.' },
-      { id: 'xcenter', name: 'Xcenter', short: 'POS BFF Layer', domain: 'external', domainLabel: 'Retail (Jany Li)', owner: 'Jany Li', team: 'Retail', type: 'Retail Middleware', desc: 'Backend-for-Frontend (BFF) aggregating Xstore POS transactions and syncing with UCS.' },
-      { id: 'ucs', name: 'UCS (Unified Commerce Service)', short: 'Retail-to-Omni Bridge', domain: 'external', domainLabel: 'Retail (Jany Li)', owner: 'Jany Li', team: 'Retail', type: 'Retail Bridge', desc: 'Bridges Retail POS (Xcenter) to Engineering Order Hub and Charley OFP for store inventory & omnichannel orders.' },
+      // ZONE: CORP (LINA QI)
+      { id: 'legal-hub', zone: 'zone-corp', kind: 'portal', kindLabel: 'Portal 门户', cn: '法务合同审批门户', en: 'Legal Hub', brief: '企业合同起草、法务审核与触发电子签章', domain: 'Corp 企业职能域', owner: 'Lina Qi / Yujie Chai', desc: '内部合同全生命周期门户：业务提交合同经法务审批通过后，直接推送至上上签（BestSign）完成电子用印，并回收归档已签署合同。' },
+      { id: 'helios', zone: 'zone-corp', kind: 'portal', kindLabel: 'Portal 门户', cn: 'Helios 费用报销与对公门户', en: 'Helios (私有化部署)', brief: '员工差旅报销与供应商付款申请 → 生成金蝶凭证', domain: 'Corp 企业职能域', owner: 'Lina Qi / Iris Jin', desc: '中国区私有化部署的费用报销与对公付款门户：审批与签章联动 BestSign，审核通过后的财务报销与付款单自动推送到金蝶（Kingdee）入账。' },
+      { id: 'bestsign', zone: 'zone-corp', kind: 'ext', kindLabel: '电子签SaaS', cn: '上上签电子签约平台', en: 'BestSign (SaaS)', brief: '承接 Legal Hub 与 Helios 的具有法律效力电子签', domain: 'Corp 企业职能域', owner: 'Lina Qi / Yujie Chai', desc: '第三方电子签章 SaaS 平台，为 Legal Hub 合同与 Helios 单据提供合规电子签章与存证回传。' },
+      { id: 'kingdee', zone: 'zone-corp', kind: 'core', kindLabel: '财务ERP', cn: '金蝶中国财务核算系统', en: 'Kingdee (金蝶 SaaS)', brief: '汇聚报销单、业务总账科目凭证与 RPA 对账数据', domain: 'Corp 企业职能域', owner: 'Nina Ye / Iris Jin', desc: '中国区法定财务账套与税务核算 SaaS ERP，接收 Helios 费用凭证、GL 总账映射门户传来的业务财务凭证以及 RPA 自动对账数据。' },
+      { id: 'rpa', zone: 'zone-corp', kind: 'engine', kindLabel: '自动化机器人', cn: 'RPA 跨系统取数对账机器人', en: 'RPA Automation', brief: '自动抓取无API的 Global Anaplan 数据同步企划与财务', domain: 'Corp 企业职能域', owner: 'Cindy Zhang / Iris Jin', desc: '当 Global Anaplan 等全球系统暂未开放直连 API 时，由 RPA 机器人定时自动登录拉取预算与企划报表，喂给企划门户与金蝶财务对账。' },
+      { id: 'gl-portal', zone: 'zone-corp', kind: 'portal', kindLabel: 'Portal 门户(规划)', cn: '财务总账科目映射门户', en: 'Financial Adapters / GL Mapping Portal', brief: '将业务出入库/销售流水映射为金蝶会计科目', domain: 'Corp / Finance', owner: 'Lina Qi / Iris Jin', desc: '业财一体化桥接层（规划建设中）：维护业务单据类型到财务总账（GL Code）的映射规则，将 OFP / Order Hub 的业务实绩自动转换为金蝶会计凭证。' },
+      { id: 'asset-prot', zone: 'zone-corp', kind: 'portal', kindLabel: 'Portal 门户', cn: '门店资产保护与防损门户', en: 'Asset Protection Portal', brief: '门店盘亏稽核、防损案件记录与数据湖联动', domain: 'Corp 企业职能域', owner: 'Jiang Shu / Qingquan Lin', desc: '资产保护（AP）团队使用的防损与门店稽核门户，结合库存盘点差异追踪门店货品损耗并同步数据湖分析。' },
 
-      // CROSS-TEAM: ENGINEERING D (Ian Wang) & DATA (Kano)
-      { id: 'order-hub', name: 'Order Hub', short: 'Retail & EC Poslog Bus', domain: 'external', domainLabel: 'Engineering D (Ian Wang)', owner: 'Eric Li / Ian Wang', team: 'Engineering D', type: 'Order Bus', desc: 'Enterprise order bus collecting Retail & EC order/poslog events and streaming them to Global RMS.' },
-      { id: 'datalake', name: 'Data Lake & Guanyuan BI', short: 'Azure Databricks · Mandatory BI', domain: 'external', domainLabel: 'Data Team (Kano)', owner: 'Kano', team: 'Data & Analytics', type: 'Azure Databricks', desc: 'Central analytics platform. Architecture rule: all reporting & BI dashboards must query Data Lake, never production DBs.' },
-      { id: 'devops-qa', name: 'DevOps & QA', short: 'AliCloud/Tencent · ServiceNow · SIT/TUAT', domain: 'external', domainLabel: 'Engineering D (Ian Wang)', owner: 'Linda / Guo Pengchao (DevOps) · Ken Chen (QA)', team: 'Engineering D', type: 'Infra & Quality', desc: 'Manages AliCloud/Tencent Cloud infra, ServiceNow ticketing, and SIT/TUAT/Performance testing gates.' },
-
-      // GLOBAL & 3P
-      { id: 'global-rms', name: 'Global RMS', short: 'Global Retail Mgmt (Azure)', domain: 'external', domainLabel: 'Global Systems', owner: 'Global Tech', team: 'Global Azure', type: 'Global Core ERP', desc: 'Global Retail Management System on Global Azure; system of record for global merchandising, poslog, and inventory.' },
-      { id: 'global-plm', name: 'Global PLM & CN DAM', short: 'Product Lifecycle & Assets', domain: 'external', domainLabel: 'Global Systems', owner: 'Global Tech', team: 'Global / CN', type: 'Product Source', desc: 'Global PLM provides style/SKU attributes; CN DAM provides localized product media assets into MDM.' },
-      { id: 'anaplan', name: 'Global Anaplan', short: 'Merchandise Financial Planning', domain: 'external', domainLabel: 'Global Systems', owner: 'Global Planning', team: 'Global SaaS', type: 'Planning SaaS', desc: 'Global planning platform feeding preseason targets and capacity inputs to MP&A portals, Capacity Engine, and RPA.' },
-      { id: 'id-cloud', name: 'iD Cloud (RFID)', short: 'Global Azure Store RFID', domain: 'external', domainLabel: 'Global Systems', owner: 'Global / Omni', team: 'Global Azure', type: 'RFID Platform', desc: 'Global Azure RFID inventory accuracy platform syncing store cycle counts into OFP Inventory Mgmt.' },
-      { id: 'wms', name: '3P WMS (SF / DHL)', short: 'Kunshan · Guangzhou · Wuhan', domain: 'external', domainLabel: '3P Logistics', owner: '3P DC Vendors (via ISS)', team: '3P Warehousing', type: '3P WMS', desc: 'Third-party warehouse management systems (SF, DHL) in Kunshan, Guangzhou, and Wuhan connected via ISS + WMS Proxy.' },
-      { id: 'cloud-print', name: 'Cloud Printing Platform', short: 'Encrypted printData Compliance', domain: 'external', domainLabel: '3P Logistics', owner: 'Logistics Shared Service', team: '3P Compliance', type: 'Encrypted Print', desc: 'Encrypts customer PII into printData tokens (Qinglong, SF Express Butler, PDD, Cainiao, Byte) before printing waybills for LSPs.' },
-      { id: 'lsp', name: 'LSP Carriers', short: 'SF · JD · EMS · DBS · RB', domain: 'external', domainLabel: '3P Logistics', owner: '3P Carriers', team: 'Logistics', type: 'Carriers', desc: 'Last-mile and To-B carriers (SF, JD, EMS, DBS, RB) connected via Logistics Shared Service (Gateway to C / to B & Smart Routing).' },
-      { id: 'fin-adapter', name: 'Financial Adapters / GL Portal', short: 'GL Code Mapping (TBD)', domain: 'external', domainLabel: 'Finance / Corp', owner: 'Corp / Finance', team: 'Cross-Team', type: 'Adapter (Planned)', desc: 'Standardizes financial postings and GL Code Mapping between operational order/ERP flows and Kingdee / Data Lake.' }
+      // ZONE: FOUNDATION (ORDER HUB, DATA LAKE, DEVOPS, RYAN OPS)
+      { id: 'order-hub', zone: 'zone-foundation', kind: 'core', kindLabel: '订单总线', cn: 'Order Hub 全渠道订单总线', en: 'Order Hub (Eng D)', brief: '汇总电商 OMS + 门店 UCS 销售流水上传全球 RMS', domain: 'Engineering D 团队', owner: 'Eric Li / Ian Wang', desc: '中国区销售流水大动脉：一边接 Digital 的 OMS 电商订单流水，一边接 Retail 的 UCS 门店收银流水，统一转换成标准 Poslog 实时回传给 Global RMS，并抄送数据湖。' },
+      { id: 'datalake', zone: 'zone-foundation', kind: 'core', kindLabel: '数据底座 & BI', cn: '数据湖与观远 BI 报表门户', en: 'Data Lake (Databricks) & Guanyuan BI', brief: '铁律：所有业务系统统一入湖，观远BI严禁直连生产库', domain: 'Data 数据团队', owner: 'Kano', desc: '全公司所有 Portal 与核心中台（OFP/OMS/MDM/Price/MP&A/Helios）的数据终点站。架构红线：任何业务看数与观远 BI（Guanyuan BI）看板必须查询数据湖，严禁直接查询生产业务数据库！' },
+      { id: 'devops-qa', zone: 'zone-foundation', kind: 'ext', kindLabel: '云底座与质量', cn: '阿里云/腾讯云 DevOps 与 QA 测试门禁', en: 'DevOps (AliCloud/Tencent) & QA', brief: '云资源部署、ServiceNow 变更单与 SIT/TUAT/压测', domain: 'Engineering D 团队', owner: 'Linda / 郭鹏超 (DevOps) · Ken Chen (QA)', desc: '底层基础设施与上线质量守门人：管理阿里云/腾讯云环境、ServiceNow 工单，以及上线前强制的 SIT 集成测试、TUAT 技术验收与大促性能压测。' },
+      { id: 'ops-gov', zone: 'zone-foundation', kind: 'core', kindLabel: '运维移交门禁', cn: 'Charley 团队运维移交与 L1.5/L2 支持', en: 'Ops Handover & Support', brief: '架构双审(Deng→Du) + 上线 Handover 门禁与日常排障', domain: 'Charley · Ops 运维域', owner: 'Ryan Xu / Jenny / Jiarui / Jacky Zhong', desc: 'Charley 所有项目从开发走向生产的最后一道关卡：架构需先过 Yuzong Deng 初审再过 David Du 终审；上线后必须向 Ryan Xu 团队完成运维手册（Runbook）Handover 移交，由 L1.5/L2 团队承接日常生产保障。' }
     ];
 
+    // 62 Detailed Chinese Integration Data Flows (with isPortalFlow flag for Portal-to-Portal highlighting)
     const LINKS = [
-      // EC & Order Flow
-      { from: 'ec-channels', to: 'oms', note: 'Customer orders & cancellations' },
-      { from: 'oms', to: 'ofp', note: 'Fulfillment Order after payment check & ~2h lock window (via Adapter)' },
-      { from: 'ofp', to: 'oms', note: 'Fulfillment status, tracking & return updates' },
-      { from: 'omni-op-portal', to: 'ofp', note: 'Store hours, promo switches, SKU blacklists & routing rules' },
-      { from: 'ofp', to: 'omni-portal', note: 'Ship-from-Store (SFS) & store return tasks' },
-      { from: 'ofp', to: 'iss', note: 'DC fulfillment & return instructions' },
-      { from: 'iss', to: 'wms', note: 'WMS Proxy / DC Integration (Kunshan, Guangzhou, Wuhan)' },
-      { from: 'wms', to: 'iss', note: 'Pick/pack/ship confirmations & DC inventory sync' },
-      { from: 'iss', to: 'ofp', note: 'Normalized WMS inventory & shipment events' },
-      { from: 'ofp', to: 'cloud-print', note: 'Waybill request via Logistics Shared Service' },
-      { from: 'omni-portal', to: 'cloud-print', note: 'Store SFS encrypted printData waybill' },
-      { from: 'wms', to: 'cloud-print', note: 'DC encrypted printData waybill' },
-      { from: 'cloud-print', to: 'lsp', note: 'Encrypted waybill dispatch (SF, JD, EMS, DBS, RB)' },
-      { from: 'sample-portal', to: 'sample-hub', note: 'PR/Marketing sample fulfillment orders' },
-      { from: 'sample-hub', to: 'iss', note: 'Cainiao sample warehouse inventory & dispatch' },
+      // 1. 电商下单 -> OMS -> OFP -> 门店/大仓 -> 云打印 -> 快递
+      { from: 'ec-channels', to: 'oms', label: '消费者下单 / 取消 / 退货申请', freq: '实时', portalFlow: false },
+      { from: 'oms', to: 'ofp', label: '支付校验+约2h锁单后，下发履约单(Fulfillment Order)', freq: '准实时(2h锁单后)', portalFlow: false },
+      { from: 'ofp', to: 'oms', label: '回传发货运单号、出库状态与退货入库确认', freq: '实时', portalFlow: false },
+      { from: 'omni-op-portal', to: 'ofp', label: '下发营业时间、大促开关、SKU黑名单与寻源路由规则', freq: '配置实时生效', portalFlow: true },
+      { from: 'ofp', to: 'omni-portal', label: '派发门店发快递(SFS)拣货任务、到店退货单、调出打包单', freq: '实时派单', portalFlow: true },
+      { from: 'omni-portal', to: 'ofp', label: '店员确认拣货打包完成、缺货拒单重路由、退货签收回执', freq: '实时回传', portalFlow: true },
+      { from: 'ofp', to: 'iss', label: '下发大仓B2C发货单、B2B门店补货单、退货入库预知(ASN)', freq: '实时', portalFlow: false },
+      { from: 'iss', to: 'wms', label: '经 WMS Proxy 转换下发昆山/广州/武汉三仓作业指令', freq: '实时', portalFlow: false },
+      { from: 'wms', to: 'iss', label: '回传大仓拣货出库实绩、运单号、盘点与收货库存变动', freq: '实时', portalFlow: false },
+      { from: 'iss', to: 'ofp', label: '同步三方大仓最新实物库存与出入库完成状态', freq: '实时', portalFlow: false },
+      { from: 'omni-portal', to: 'cloud-print', label: '门店SFS发货请求加密电子面单(printData)', freq: '打单实时', portalFlow: true },
+      { from: 'wms', to: 'cloud-print', label: '大仓打包请求隐私加密电子面单(printData)', freq: '打单实时', portalFlow: false },
+      { from: 'ofp', to: 'cloud-print', label: '经物流共享服务分配快递路由并预取运单号', freq: '实时', portalFlow: false },
+      { from: 'cloud-print', to: 'lsp', label: '下发密文面单与预约顺丰/京东/EMS/德邦上门揽收', freq: '实时', portalFlow: false },
+      { from: 'lsp', to: 'ofp', label: '回传 To-C 快递揽收、在途与消费者签收轨迹', freq: '实时推送', portalFlow: false },
 
-      // Retail POS & Order Hub
-      { from: 'xstore', to: 'xcenter', note: 'POS transactions (C/S)' },
-      { from: 'xcenter', to: 'ucs', note: 'Store sales & inventory events' },
-      { from: 'ucs', to: 'order-hub', note: 'Retail order / poslog stream' },
-      { from: 'ucs', to: 'ofp', note: 'Store inventory & omnichannel status' },
-      { from: 'oms', to: 'order-hub', note: 'EC order / poslog stream' },
-      { from: 'order-hub', to: 'global-rms', note: 'Consolidated China Retail & EC poslog' },
+      // 样衣门户专线
+      { from: 'sample-portal', to: 'sample-hub', label: '市场/PR提交样衣领用申请单与寄送地址', freq: '按需实时', portalFlow: true },
+      { from: 'sample-hub', to: 'iss', label: '下发菜鸟样衣仓出库与归还入库指令', freq: '实时', portalFlow: false },
 
-      // Inventory & Engines
-      { from: 'id-cloud', to: 'ofp', note: 'Global Azure RFID store stock counts' },
-      { from: 'ofp', to: 'ssse', note: 'Real-time DC & store stock snapshot' },
-      { from: 'ssse', to: 'oms', note: '150%-200% One Inventory virtual exposure + safety buffer' },
-      { from: 'oms', to: 'ec-channels', note: 'Available-to-Promise (ATP) channel inventory' },
-      { from: 'anaplan', to: 'capacity-engine', note: 'Store sales & capacity targets' },
-      { from: 'ssse', to: 'capacity-engine', note: 'WOS retention rules' },
-      { from: 'capacity-engine', to: 'ofp', note: 'Daily Ship-from-Store capacity caps' },
-      { from: 'dc-priority', to: 'wms', note: 'P1/P2 priority & BOH/FOH box tags' },
+      // 2. 门店零售 POS & Order Hub 订单总线
+      { from: 'xstore', to: 'xcenter-ucs', label: '上传线下门店收银结账与退换货流水', freq: '实时', portalFlow: false },
+      { from: 'xcenter-ucs', to: 'ofp', label: '门店线下卖出一件，实时扣减 OFP 门店可用库存', freq: '实时', portalFlow: false },
+      { from: 'xcenter-ucs', to: 'order-hub', label: '推送线下零售交易流水(Retail Poslog)', freq: '实时', portalFlow: false },
+      { from: 'oms', to: 'order-hub', label: '推送线上电商成交与退款流水(EC Poslog)', freq: '实时', portalFlow: false },
+      { from: 'order-hub', to: 'global-rms', label: '汇总中国区全渠道(门店+电商)销售流水回传全球ERP', freq: '准实时批流', portalFlow: false },
 
-      // MDM, Pricing & MP&A
-      { from: 'global-plm', to: 'mdm', note: 'Global style, color, size & product attributes' },
-      { from: 'global-rms', to: 'mdm', note: 'Global SKU, store & cost master' },
-      { from: 'mdm', to: 'ofp', note: 'Clean China SKU & store master' },
-      { from: 'mdm', to: 'oms', note: 'Channel SKU & product master' },
-      { from: 'mdm', to: 'price-portal', note: 'SKU & store hierarchy' },
-      { from: 'price-portal', to: 'wms', note: 'Triggers hangtag reprint 2 weeks ahead of markdown' },
-      { from: 'price-portal', to: 'xcenter', note: 'Store POS markdown & promo pricing' },
-      { from: 'anaplan', to: 'preseason', note: '3-quarter preseason buying targets' },
-      { from: 'preseason', to: 'aps', note: 'Channel/store assortment splits' },
-      { from: 'aps', to: 'dc-to-store', note: 'In-season replenishment & 3x/week DC transfer plan' },
-      { from: 'dc-to-store', to: 'transport-portal', note: 'To-B shipment ETA/ATA tracking' },
-      { from: 'dc-to-store', to: 'wms', note: 'DC outbound allocation to stores' },
-      { from: 'pullback', to: 'ofp', note: 'Seasonal store return-to-DC/outlet orders' },
-      { from: 's2s', to: 'ofp', note: 'Store-to-Store rebalance transfer orders' },
-      { from: 'inv-eff', to: 'aps', note: 'Sell-through & stock health insights' },
+      // 3. 主数据 MDM、调价换吊牌与库存产能引擎 (Aki Zhu 域)
+      { from: 'global-plm', to: 'mdm', label: '同步全球款式研发属性 + CN DAM 本地商品图片', freq: '定时/增量', portalFlow: false },
+      { from: 'global-rms', to: 'mdm', label: '同步全球标准 SKU、尺码条码、门店档案与基础成本', freq: '定时同步', portalFlow: false },
+      { from: 'mdm', to: 'price-portal', label: '提供标准商品款色尺码主档与门店价格组层级', freq: '主数据同步', portalFlow: true },
+      { from: 'mdm', to: 'preseason', label: '提供新季候选商品款色主数据与吊牌价', freq: '主数据同步', portalFlow: true },
+      { from: 'mdm', to: 'aps', label: '提供商品属性与门店主档供季中配补货计算', freq: '主数据同步', portalFlow: false },
+      { from: 'mdm', to: 'ofp', label: '同步有效 SKU 条码与全国仓/店基础档案', freq: '主数据同步', portalFlow: false },
+      { from: 'mdm', to: 'oms', label: '同步电商商品主档与套装映射关系', freq: '主数据同步', portalFlow: false },
 
-      // Corp, Data Lake & Ops
-      { from: 'legal-hub', to: 'bestsign', note: 'Contract e-signature workflow' },
-      { from: 'helios', to: 'bestsign', note: 'Expense / vendor e-sign' },
-      { from: 'helios', to: 'kingdee', note: 'Expense vouchers & reimbursement postings' },
-      { from: 'fin-adapter', to: 'kingdee', note: 'GL Code Mapping & order accounting' },
-      { from: 'anaplan', to: 'rpa', note: 'Automated data extraction when API unavailable' },
-      { from: 'rpa', to: 'kingdee', note: 'Finance & planning reconciliation feeds' },
-      { from: 'ofp', to: 'datalake', note: 'Fulfillment, inventory & return telemetry' },
-      { from: 'oms', to: 'datalake', note: 'EC order & customer telemetry' },
-      { from: 'order-hub', to: 'datalake', note: 'Consolidated poslog' },
-      { from: 'mdm', to: 'datalake', note: 'Master data dimensions' },
-      { from: 'ops-gov', to: 'ofp', note: 'Handover gate & L1.5/L2 incident ops' },
-      { from: 'devops-qa', to: 'ofp', note: 'AliCloud/Tencent infra, ServiceNow, SIT/TUAT' }
+      { from: 'price-portal', to: 'iss', label: '【提前2周】下发未来降价款重打吊牌(Hangtag)指令', freq: '调价前2周触发', portalFlow: true },
+      { from: 'price-portal', to: 'xstore', label: '下发门店正式零售价与 Markdown 折扣生效价(经Xcenter)', freq: '定时生效', portalFlow: true },
+      { from: 'price-portal', to: 'oms', label: '同步商品官方零售价与折扣指导价', freq: '定时同步', portalFlow: true },
+
+      { from: 'id-cloud', to: 'ofp', label: '同步门店 RFID 硬件盘点后的精准实物库存', freq: '盘点后同步', portalFlow: false },
+      { from: 'ofp', to: 'ssse', label: '输入全国三仓 + 各门店实时实物可用库存快照', freq: '高频准实时', portalFlow: false },
+      { from: 'ssse', to: 'oms', label: '输出 150%~200% One Inventory 虚拟共享库存池(扣安全水位)', freq: '高频准实时', portalFlow: false },
+      { from: 'oms', to: 'ec-channels', label: '同步天猫/京东/抖音/微信各渠道可售库存(ATP)', freq: '实时', portalFlow: false },
+
+      { from: 'anaplan', to: 'capacity-engine', label: '输入各门店销售目标与人力产能基线', freq: '周期同步', portalFlow: false },
+      { from: 'ssse', to: 'capacity-engine', label: '输入各门店周销比(WOS)现货留存保护水位', freq: '每日计算', portalFlow: false },
+      { from: 'capacity-engine', to: 'omni-op-portal', label: '推送单店每日 SFS 接单上限建议阈值', freq: '每日更新', portalFlow: true },
+      { from: 'capacity-engine', to: 'ofp', label: '自动限制单店每日线上派单上限(防爆仓/防抢空门店现货)', freq: '每日生效', portalFlow: false },
+
+      // 4. 商品企划 MP&A 6大 Portal 之间及与履约/运输门户的闭环 (Min Yang 域)
+      { from: 'anaplan', to: 'preseason', label: '输入未来 3 个季度的商品买货总预算(OTB)', freq: '每季企划', portalFlow: true },
+      { from: 'preseason', to: 'aps', label: '传递季前选品清单、各渠道分货比例与新店首铺基线', freq: '开季前移交', portalFlow: true },
+      { from: 'preseason', to: 'dc-to-store', label: '传递新品上市首铺(Initial Allocation)门店配货计划', freq: '上市前下发', portalFlow: true },
+      { from: 'ofp', to: 'inv-eff', label: '提供大仓与各门店实时库存结构与尺码分布', freq: '每日/准实时', portalFlow: true },
+      { from: 'inv-eff', to: 'aps', label: '输入门店断码率、售罄率与库存健康度补货建议', freq: '每日分析', portalFlow: true },
+      { from: 'inv-eff', to: 's2s', label: '识别A店滞销断码款与B店缺货款，推荐店间互调清单', freq: '每周/按需', portalFlow: true },
+      { from: 'inv-eff', to: 'pullback', label: '识别季末门店低效尾货，输出退仓清退建议清单', freq: '季末/按需', portalFlow: true },
+
+      { from: 'aps', to: 'dc-to-store', label: '推送【每周3次】大仓发往各门店的季中智能补货计划单', freq: '每周3次', portalFlow: true },
+      { from: 'aps', to: 'dc-priority', label: '输入待补货明细与门店缺货紧急度', freq: '随补货单', portalFlow: false },
+      { from: 'dc-priority', to: 'dc-to-store', label: '回写 P1/P2 发货优先级与 FOH(前场直上)/BOH(后仓) 箱贴标记', freq: '随补货单', portalFlow: true },
+      { from: 'dc-to-store', to: 'ofp', label: '正式下发仓到店调拨配货单(驱动大仓拣货发运)', freq: '每周3次', portalFlow: true },
+
+      { from: 'lsp', to: 'transport-portal', label: '回传 To-B 干线整箱发运状态与在途 GPS/节点轨迹', freq: '在途实时', portalFlow: true },
+      { from: 'wms', to: 'transport-portal', label: '同步大仓整箱出库发运时间、箱号与车次信息', freq: '出库实时', portalFlow: true },
+      { from: 'transport-portal', to: 'dc-to-store', label: '同步仓发店在途预计到达(ETA)与实际到店时间(ATA)', freq: '实时双向', portalFlow: true },
+      { from: 'transport-portal', to: 'omni-portal', label: '向收货门店预告即将到店的补货/调拨箱数与预计到达时间', freq: '实时预告', portalFlow: true },
+      { from: 'omni-portal', to: 'dc-to-store', label: '门店扫码收货后，回传实收箱数/件数与少货差异核对结果', freq: '到店签收时', portalFlow: true },
+
+      { from: 's2s', to: 'ofp', label: '下发店间调拨移库单(A店调出 → B店调入)', freq: '按需批量', portalFlow: true },
+      { from: 'pullback', to: 'ofp', label: '下发季末门店过季品退回大仓/奥莱退仓指令单', freq: '换季批量', portalFlow: true },
+
+      // 5. Corp 企业职能 Portal 链路 (Lina Qi 域)
+      { from: 'legal-hub', to: 'bestsign', label: '法务审批通过，推送合同PDF发起电子签章与对方签署', freq: '实时触发', portalFlow: true },
+      { from: 'bestsign', to: 'legal-hub', label: '回传双方已盖章生效的法律合同定稿归档', freq: '签署完成实时', portalFlow: true },
+      { from: 'helios', to: 'bestsign', label: '对公付款/供应商协议触发电子签章确认', freq: '按需触发', portalFlow: true },
+      { from: 'helios', to: 'kingdee', label: '推送审核通过的员工差旅报销单与对公付款财务凭证', freq: '每日/准实时', portalFlow: true },
+      { from: 'anaplan', to: 'rpa', label: 'RPA机器人自动登录抓取无开放API的全球预算企划表', freq: '定时自动抓取', portalFlow: false },
+      { from: 'rpa', to: 'kingdee', label: '自动导入企划预算与跨系统财务对账报表', freq: '定时任务', portalFlow: false },
+      { from: 'rpa', to: 'preseason', label: '辅助同步无直连API的Anaplan细分企划指标', freq: '定时任务', portalFlow: true },
+      { from: 'ofp', to: 'gl-portal', label: '同步全渠道出入库与退货业财流水明细(规划中)', freq: '日结批次', portalFlow: true },
+      { from: 'gl-portal', to: 'kingdee', label: '映射转换生成标准 GL 总账会计科目凭证入账', freq: '日结批次', portalFlow: true },
+      { from: 'asset-prot', to: 'datalake', label: '交互门店盘亏异常与防损稽核工单数据', freq: '定时同步', portalFlow: true },
+
+      // 6. 数据湖与观远 BI 底座 + 运维门禁
+      { from: 'ofp', to: 'datalake', label: '全量库存、履约单、退货单与时效明细入湖(禁直连生产库)', freq: '准实时/T+1', portalFlow: false },
+      { from: 'dc-to-store', to: 'datalake', label: '仓到店配货达成率与收货差异明细入湖供观远BI展示', freq: 'T+1/准实时', portalFlow: true },
+      { from: 'order-hub', to: 'datalake', label: '全渠道零售+电商销售 Poslog 流水入湖供观远BI出报表', freq: '准实时', portalFlow: false },
+      { from: 'ops-gov', to: 'ofp', label: '架构双审(Deng→Du)+上线Handover验收+L1.5/L2日常生产保障', freq: '全生命周期', portalFlow: false }
     ];
 
-    const FLOWS = [
+    // 5 Dedicated Portal-to-Portal Chains for Tab 2
+    const PORTAL_CHAINS = [
       {
-        id: 'ec-fulfillment',
-        num: 'Flow 01',
-        title: 'E-Commerce Order & Fulfillment',
-        sub: 'EC Channels → OMS → OFP → WMS / Store → Cloud Print → LSP',
-        summary: 'End-to-end omnichannel order lifecycle from consumer checkout on Tmall/JD/Douyin/WeChat to warehouse or Ship-from-Store dispatch with encrypted waybills.',
-        steps: [
-          { route: 'EC Channels → OMS', desc: 'Consumer places order on Tmall, JD, PDD, Douyin, Red Book, WeChat Mini Store/Program, or Web Site. OMS validates payment and holds a ~2-hour lock window for buyer cancellations/edits.', tags: ['James Chen (Digital)', '2h Lock Window'] },
-          { route: 'OMS → Adapter → OFP (Fulfillment Order Mgmt)', desc: 'After lock expiry, OMS sends a Fulfillment Order via Adapter to Charley’s OFP.', tags: ['OFP Core', 'Adapter'] },
-          { route: 'Omni Operation Portal → OFP (Routing)', desc: 'OFP evaluates store hours, promo switches, SKU blacklists, and routing rules configured in Omni Operation Portal to decide DC vs. Ship-from-Store.', tags: ['Alice Lang (Omni)', 'Smart Routing'] },
-          { route: 'OFP → ISS → 3P WMS (or Omni Portal for SFS)', desc: 'DC orders route through ISS + WMS Proxy to Kunshan/Guangzhou/Wuhan WMS (SF/DHL). Store orders route to Omni Portal for store staff picking.', tags: ['Yue Wu (ISS)', 'Shuai Li (Omni Portal)'] },
-          { route: 'WMS / Omni Portal → Cloud Printing → LSP', desc: 'For privacy compliance, customer PII is encrypted into printData via Cloud Printing Platform (Qinglong, SF Butler, PDD, Cainiao, Byte) before handoff to SF, JD, EMS, DBS, or RB.', tags: ['Cloud Printing', 'Privacy Compliance'] }
+        title: '专线一：商品企划与门店配补调 6 大 Portal 闭环（Min Yang 域 ⇄ Alice / Aki 域）',
+        sub: '从提前 3 个季度买货选品，到每周 3 次大仓补货到店、在途追踪、店间互调与季末退仓的完整 Portal 数据接力',
+        hops: [
+          { fromId: 'anaplan', toId: 'preseason', data: '未来 3 个季度买货财务预算 (OTB) + MDM 新季款色主数据', timing: '开季前 3 个季度' },
+          { fromId: 'preseason', toId: 'aps', data: '各渠道（电商 vs 门店）分货配比 + 新店/老店首铺选品基线清单', timing: '开季前移交' },
+          { fromId: 'inv-eff', toId: 'aps', data: '各店实时断码率、库销比、畅滞销诊断建议（同时输出给店间调拨与退仓门户）', timing: '季中每日诊断' },
+          { fromId: 'aps', toId: 'dc-to-store', data: '每周 3 次大仓向门店补货计划单（叠加 DC Priority 引擎算出的 P1/P2 与前场 FOH/后仓 BOH 箱贴）', timing: '每周 3 次生成' },
+          { fromId: 'dc-to-store', toId: 'transport-portal', data: '仓发店整箱配货单经 OFP/WMS 出库后，联动追踪干线在途预计到达(ETA)与实际到店(ATA)', timing: '整箱出库至到店' },
+          { fromId: 'transport-portal', toId: 'omni-portal', data: '向门店店员预告今日即将送达的补货箱数；店员扫码收货后将实收差异回传 DC to Store Portal', timing: '到店签收闭环' },
+          { fromId: 's2s', toId: 'omni-portal', data: '店间调拨门户(S2S)与季末退仓门户(Pullback)下发移库/退仓单 → 经 OFP 派发给店员在 Omni Portal 拣货打包发出', timing: '季中互调 / 季末退仓' }
         ]
       },
       {
-        id: 'retail-pos',
-        num: 'Flow 02',
-        title: 'Retail POS & Global Poslog Bus',
-        sub: 'Xstore → Xcenter → UCS → Order Hub → Global RMS',
-        summary: 'How brick-and-mortar store sales and omnichannel store inventory bridge from Jany Li’s Retail stack through Ian Wang’s Order Hub into Global RMS.',
-        steps: [
-          { route: 'Xstore (POS) & MyLulu → Xcenter', desc: 'In-store POS (Client/Server architecture) and MyLulu clienteling send store transactions to Xcenter (POS BFF).', tags: ['Jany Li (Retail)', 'C/S Architecture'] },
-          { route: 'Xcenter → UCS (Unified Commerce Service)', desc: 'UCS normalizes retail transactions and acts as the bridge between Retail and Omni/Order Hub.', tags: ['Retail-Omni Bridge'] },
-          { route: 'UCS + OMS → Order Hub → Global RMS', desc: 'Engineering D’s Order Hub (Eric Li) acts as the enterprise order bus, consolidating Retail and EC poslog and streaming to Global RMS on Global Azure.', tags: ['Eric Li / Ian Wang', 'Global Azure'] },
-          { route: 'iD Cloud (RFID) + UCS → OFP Inventory Mgmt', desc: 'Store RFID cycle counts (iD Cloud) and POS sales continuously update OFP’s store-level inventory.', tags: ['RFID', 'Real-Time Stock'] }
+        title: '专线二：全渠道运营配置、线上订单与门店发快递(SFS) Portal 链路（Digital ⇄ Alice Lang 域）',
+        sub: '运营人员在后台 Portal 设规则，消费者网购订单自动分派给大仓或最近门店店员在 Omni Portal 打单发货',
+        hops: [
+          { fromId: 'capacity-engine', toId: 'omni-op-portal', data: '基于 Anaplan 目标与周销比(WOS)现货保护规则，推送每家门店每日最多接多少线上单的产能阈值', timing: '每日计算更新' },
+          { fromId: 'omni-op-portal', toId: 'ofp', data: '运营配置各店营业时间、大促截单开关、禁发 SKU 黑名单、寻源分单优先级与退货路由策略', timing: '配置实时生效' },
+          { fromId: 'oms', toId: 'ofp', data: '消费者在天猫/京东/抖音/微信下单 → OMS 校验付款并锁定约 2 小时无退款后，下发正式履约单', timing: '支付+2h锁单后' },
+          { fromId: 'ofp', toId: 'omni-portal', data: '若路由命中门店发货(SFS)，实时派单到该店 Omni Portal；若店员发现疵品缺货拒单，OFP 自动重路由给其他店/仓', timing: '秒级智能派单' },
+          { fromId: 'omni-portal', toId: 'cloud-print', data: '店员拣货打包点击打单 → 调用隐私云打印平台生成 printData 加密电子面单 → 呼叫顺丰/京东小哥上门揽收', timing: '门店打单实时' },
+          { fromId: 'sample-portal', toId: 'sample-hub', data: '市场/PR 在 Sample Portal 申请拍摄或活动样衣 → 生成样衣领用单传至菜鸟样衣仓(Sample Hub)经 ISS 出库', timing: '样衣申请专线' }
         ]
       },
       {
-        id: 'one-inventory',
-        num: 'Flow 03',
-        title: 'One Inventory & WOS Virtual Exposure',
-        sub: 'WMS / iD Cloud → OFP → WOS Engine (<SSSE>) → OMS → EC',
-        summary: 'How Aki Zhu’s calculation engines turn physical DC + Store stock into safe, high-availability virtual inventory across all EC channels.',
-        steps: [
-          { route: '3P WMS + iD Cloud → OFP Inventory Mgmt', desc: 'Physical stock from Kunshan/Guangzhou/Wuhan DCs and RFID-tracked retail stores aggregates in OFP.', tags: ['OFP Inventory'] },
-          { route: 'OFP → WOS Calculation Engine (<SSSE>)', desc: 'SSSE computes Weeks of Supply (WOS) and safety stock buffers, generating 150%–200% One Inventory virtual exposure.', tags: ['Aki Zhu / Zhihao Zhang', '150%-200% Exposure'] },
-          { route: 'Anaplan + SSSE → Store Omni Capacity Engine', desc: 'Capacity Engine applies Anaplan targets and WOS retention rules so stores never oversell or starve walk-in shoppers.', tags: ['Capacity Protection'] },
-          { route: 'SSSE → OMS → EC Channels', desc: 'OMS publishes channel-specific Available-to-Promise (ATP) quantities to Tmall, JD, Douyin, WeChat, and Web.', tags: ['ATP Sync'] }
+        title: '专线三：主数据分发、提前 2 周换吊牌与 150%~200% 虚拟库存链路（Aki Zhu 域 ⇄ 全渠道）',
+        sub: '商品主数据如何流向定价门户，打折指令如何提前驱动仓库重打吊牌，以及“一盘货”虚拟库存怎么算出来',
+        hops: [
+          { fromId: 'mdm', toId: 'price-portal', data: 'MDM 整合全球 PLM 款色、CN DAM 图片与 RMS 门店档案后，将标准商品与价格组同步给 Price Portal', timing: '主数据准实时' },
+          { fromId: 'price-portal', toId: 'wms', data: '商品配置未来 Markdown 降价后，【提前 2 周】经 ISS 向三大仓 WMS 下发重打新价格吊牌(Hangtag)作业单', timing: '降价前 2 周触发' },
+          { fromId: 'price-portal', toId: 'xstore', data: '在调价生效日将最新正式售价/促销价同步至门店 Xcenter/Xstore 收银机与电商 OMS', timing: '调价日定时生效' },
+          { fromId: 'ofp', toId: 'ssse', data: '汇总三大仓 WMS 实物库存 + 全国门店 POS 扣减后库存 + iD Cloud (RFID) 实盘库存快照', timing: '高频准实时' },
+          { fromId: 'ssse', toId: 'ec-channels', data: 'WOS 引擎(<SSSE>)扣除安全缓冲后，放大生成 150%~200% One Inventory 虚拟共享库存池推送 OMS → 展示在各电商前台', timing: '高频库存同步' }
         ]
       },
       {
-        id: 'sc-mpa',
-        num: 'Flow 04',
-        title: 'MDM, Pricing & MP&A Merchandising',
-        sub: 'PLM/RMS → MDM → Price Portal / Preseason / APS / DC-to-Store',
-        summary: 'Master data governance, 2-week advance hangtag reprinting, and end-to-end merchandise planning from 3-quarter preseason buying to seasonal pullback.',
-        steps: [
-          { route: 'Global PLM + CN DAM + Global RMS → MDM', desc: 'MDM ingests global product, media, and store/SKU master data and distributes golden records to OFP, OMS, and Pricing.', tags: ['Yao Yang (MDM)', 'Golden Record'] },
-          { route: 'MDM → Price Portal → WMS (2 Weeks Ahead)', desc: 'Price Portal schedules future markdowns and automatically triggers WMS hangtag reprint jobs 2 weeks prior to effective date.', tags: ['Price Portal', '2-Week Lead Time'] },
-          { route: 'Anaplan → Preseason Assortment → APS', desc: 'Min Yang’s MP&A portals convert 3-quarter preseason buying into channel splits and in-season APS rebalancing.', tags: ['Min Yang (MP&A)', 'Anthony Huang'] },
-          { route: 'APS / DC Priority → DC to Store Portal → Transportation Portal', desc: 'DC Priority Engine assigns P1/P2 and BOH/FOH box tags; DC-to-Store manages 3x/week transfers; Transportation Portal tracks To-B ETA/ATA.', tags: ['3x/Week Transfer', 'ETA/ATA'] },
-          { route: 'Pullback Portal & Store-to-Store → OFP', desc: 'Seasonal pullbacks (to DC/outlets/overseas) and inter-store rebalances execute as controlled transfer orders in OFP.', tags: ['Pullback', 'S2S Rebalance'] }
+        title: '专线四：法务合同、费用报销、RPA 与金蝶财务总账 Portal 链路（Lina Qi 域）',
+        sub: '企业内部合同电子签、员工报销付款凭证、无 API 系统自动抓数与业财总账科目映射闭环',
+        hops: [
+          { fromId: 'legal-hub', toId: 'bestsign', data: '业务在 Legal Hub 发起合同并经法务审批通过 → 自动推送上上签(BestSign)完成双方电子签章 → 已盖章 PDF 自动回传归档', timing: '双向实时闭环' },
+          { fromId: 'helios', toId: 'kingdee', data: '员工差旅报销与供应商对公付款在 Helios(私有化部署)审批及签章完成后 → 自动生成财务报销付款凭证传入金蝶 ERP', timing: '每日/准实时入账' },
+          { fromId: 'rpa', toId: 'preseason', data: 'RPA 机器人定时登录无开放 API 的 Global Anaplan 抓取预算报表 → 自动同步给季前企划门户与金蝶财务对账', timing: '定时机器人作业' },
+          { fromId: 'ofp', toId: 'gl-portal', data: '业务系统的出入库与销售实绩流入财务总账映射门户(GL Mapping Portal) → 转换为金蝶标准会计科目凭证', timing: '规划中业财一体化' }
         ]
       },
       {
-        id: 'corp-finance',
-        num: 'Flow 05',
-        title: 'Corp, Legal, Finance & RPA',
-        sub: 'Legal Hub / Helios → BestSign → Kingdee · RPA → Anaplan',
-        summary: 'Lina Qi’s corporate systems supporting China statutory compliance, e-signatures, expense management, and automated planning/finance bridges.',
-        steps: [
-          { route: 'Legal Hub & Helios → BestSign (上上签)', desc: 'Contracts and vendor/expense approvals route to BestSign SaaS for legally binding Chinese e-signatures.', tags: ['Yujie Chai', 'SaaS'] },
-          { route: 'Helios (Private Deploy) → Kingdee (SaaS)', desc: 'Employee T&E and expense vouchers flow from private-deployed Helios into Kingdee ERP for statutory accounting.', tags: ['Iris Jin', 'Private + SaaS'] },
-          { route: 'Global Anaplan → RPA → Finance / Planning', desc: 'When Global Anaplan lacks direct APIs, Cindy Zhang’s RPA bots extract planning data automatically.', tags: ['Cindy Zhang (RPA)'] },
-          { route: 'Financial Adapters / GL Code Mapping Portal (TBD) → Kingdee', desc: 'Planned adapter layer to standardize GL code mapping across operational order events and China finance.', tags: ['Planned', 'GL Mapping'] }
-        ]
-      },
-      {
-        id: 'data-ops',
-        num: 'Flow 06',
-        title: 'Data Lake Governance & Ops Handover',
-        sub: 'All Prod Systems → Azure Databricks → Guanyuan BI · Ryan Xu Ops',
-        summary: 'Strict separation between operational OLTP systems and BI analytics, plus mandatory QA/DevOps/Ops handover gates.',
-        steps: [
-          { route: 'OFP / OMS / Order Hub / MDM → Data Lake (Azure Databricks)', desc: 'All operational systems stream data into Kano’s Data Lake. Direct BI queries against production databases are strictly prohibited.', tags: ['Kano (Data)', 'No Prod DB Query'] },
-          { route: 'Data Lake → Guanyuan BI', desc: 'Business dashboards and executive reporting run on Guanyuan BI powered by curated Data Lake tables.', tags: ['Guanyuan BI'] },
-          { route: 'DevOps (AliCloud/Tencent) + QA (Ken Chen) → Ryan Xu Ops', desc: 'Every project passes Yuzong Deng → David Du architecture review, QA SIT/TUAT/Perf gates, and Ryan Xu’s Handover gate before L1.5/L2 production support.', tags: ['Yuzong Deng → David Du', 'Ryan Xu Ops'] }
+        title: '专线五：全量业务入湖与观远 BI 报表门户链路（架构铁律）',
+        sub: '严禁任何报表直接查询业务生产数据库，所有看数需求统一走 Azure Databricks 数据湖 → 观远 BI',
+        hops: [
+          { fromId: 'ofp', toId: 'datalake', data: 'OFP、OMS、Order Hub、MDM、Price Portal、DC to Store、Helios 等所有生产数据统一抽数入湖（Azure Databricks）', timing: '准实时 / T+1' },
+          { fromId: 'datalake', toId: 'datalake', data: '数据团队(Kano)在数据湖完成清洗建模后 → 统一供给【观远 BI (Guanyuan BI)】门户向业务管理层展示经营看板', timing: '架构红线：禁查生产库' }
         ]
       }
     ];
 
-    const CHARLEY_ORG = [
+    // Org Data in Plain Chinese
+    const ORG_CHARLEY = [
       {
-        domain: 'Omni Domain', owner: 'Alice Lang (Domain Owner)', color: 'var(--omni)', bg: 'var(--omni-bg)',
+        title: '1. Omni 全渠道履约域', owner: 'Domain Owner：Alice Lang', color: 'var(--omni)',
+        apps: '负责系统：OFP 履约核心中台、Omni Portal (门店发货)、Omni Operation Portal (运营配置)、ISS 集成网关、Transportation Portal (运输追踪)、菜鸟样衣仓',
         members: [
-          ['Yuzong Deng', 'Omni Arch (Pre-David Du Gate)'],
-          ['Zhanggong Xie', 'Omni Arch'],
-          ['Kimi Zou', 'Omni / Return PM'],
-          ['Shuai Li', 'Omni Portal / OFS'],
-          ['Yue Wu / Danyang Liu', 'ISS TL / ISS BA'],
-          ['Muheng Xue / Ning Hao', 'Omni BAs'],
-          ['Ning Jing / Xueyuan Xu', 'Omni PMs'],
-          ['Yunxuan Fang / Zhu Jin', 'Omni Team']
+          ['Yuzong Deng (邓玉宗)', 'Omni 架构师（Charley所有架构先过他初审，再去David Du终审）'],
+          ['Zhanggong Xie', 'Omni 架构师'],
+          ['Kimi Zou', 'Omni 核心履约 & 退货 PM'],
+          ['Shuai Li', 'Omni Portal (门店端/SFS) 负责人'],
+          ['Yue Wu / Danyang Liu', 'ISS 集成共享服务 TL / BA（对接三方大仓WMS）'],
+          ['Muheng Xue / Ning Hao', 'Omni 业务分析师 (BA)'],
+          ['Ning Jing / Xueyuan Xu', 'Omni 项目经理 (PM)'],
+          ['Yunxuan Fang / Zhu Jin', 'Omni 核心成员']
         ]
       },
       {
-        domain: 'Supply Chain / MDM', owner: 'Aki Zhu (Domain Owner)', color: 'var(--sc)', bg: 'var(--sc-bg)',
+        title: '2. Supply Chain 供应链与主数据域', owner: 'Domain Owner：Aki Zhu', color: 'var(--sc)',
+        apps: '负责系统：MDM 主数据平台、Price Portal (价格与提前2周换吊牌)、WOS 虚拟库存引擎(<SSSE>)、门店接单产能引擎、大仓发货优先级引擎',
         members: [
-          ['Yao Yang', 'MDM PM'],
-          ['Zhihao Zhang', 'MDM / Calculation Engine TL'],
-          ['Kevin Zhang', 'BA / P&C'],
-          ['Tingwei Gu', 'Data Visibility'],
-          ['Leona Liu', 'BA']
+          ['Yao Yang', 'MDM 主数据 & 价格门户 PM'],
+          ['Zhihao Zhang', 'MDM 与三大核心计算引擎 Tech Lead'],
+          ['Kevin Zhang', '供应链 BA / 产能与企划协同'],
+          ['Tingwei Gu', '供应链数据可视化 (Data Visibility)'],
+          ['Leona Liu', '供应链业务分析师 (BA)']
         ]
       },
       {
-        domain: 'Product / MP&A', owner: 'Min Yang (Portfolio Manager)', color: 'var(--product)', bg: 'var(--product-bg)',
+        title: '3. Product / MP&A 商品企划配补调域', owner: 'Portfolio Manager：Min Yang', color: 'var(--product)',
+        apps: '负责系统：Preseason 季前选品门户、APS 季中配补货、DC to Store 仓到店门户、Inventory Efficiency 工具、Store-to-Store 店间调拨、Pullback 季末退仓门户',
         members: [
-          ['Zhong Yu', 'Scrum Master'],
-          ['Anthony Huang', 'MP&A PM'],
-          ['Benny Li', 'Tech Lead'],
-          ['Fiona He / Jie Lu', 'BAs'],
-          ['Jessie Yan', 'Ops'],
-          ['Leah Li', 'Product Team']
+          ['Anthony Huang', 'MP&A 商品企划配补调 PM'],
+          ['Benny Li', 'Product 域技术负责人 (Tech Lead)'],
+          ['Zhong Yu', 'Scrum Master (敏捷教练)'],
+          ['Fiona He / Jie Lu', '退仓 / 仓到店等业务分析师 (BA)'],
+          ['Jessie Yan / Leah Li', '商品域运营支持 & 核心成员']
         ]
       },
       {
-        domain: 'Corp Domain', owner: 'Lina Qi / Bingbing (Domain Owner)', color: 'var(--corp)', bg: 'var(--corp-bg)',
+        title: '4. Corp 企业职能系统域', owner: 'Domain Owner：Lina Qi (Bingbing)', color: 'var(--corp)',
+        apps: '负责系统：Helios 报销门户(私有化)、BestSign 上上签、Kingdee 金蝶财务、Legal Hub 法务门户、Asset Protection 防损门户、RPA 机器人',
         members: [
-          ['Jiang Shu / Qingquan Lin', 'AP PM / F&C BA'],
-          ['Yujie Chai', 'Legal Hub PM'],
-          ['Nina Ye', 'TA / Kingdee PM'],
-          ['Iris Jin', 'Finance PM'],
-          ['Cindy Zhang', 'RPA Automation'],
-          ['Hongyu Wang', 'Corp Ops']
+          ['Yujie Chai', 'Legal Hub 法务门户 & 电子签 PM'],
+          ['Nina Ye', 'TA & Kingdee 金蝶财务系统 PM'],
+          ['Iris Jin', 'Finance 业财项目 PM（Helios / 总账映射）'],
+          ['Cindy Zhang', 'RPA 自动化机器人负责人（抓取 Global Anaplan）'],
+          ['Jiang Shu / Qingquan Lin', 'Asset Protection 防损 PM / 财税合规 BA'],
+          ['Hongyu Wang', 'Corp 系统运维支持']
         ]
       },
       {
-        domain: 'Ops & Handover', owner: 'Ryan Xu (Ops Lead)', color: 'var(--ops)', bg: 'var(--ops-bg)',
+        title: '5. Ops 生产运维与移交门禁域', owner: 'Ops Lead：Ryan Xu', color: 'var(--ops)',
+        apps: '负责职责：把控 Charley 全域项目上线前的 Handover（运维移交验收门禁），并承担上线后的 L1.5 / L2 常态化生产排障与运行保障',
         members: [
-          ['Jenny', 'Ops PM'],
-          ['Jiarui Yang', 'Ops Arch'],
-          ['Lucy', 'L1.5 Support'],
-          ['Ruby Yang', 'Corp BA / L1.5'],
-          ['Jacky Zhong', 'Ops BA']
+          ['Jenny', 'Ops 运维项目经理 (PM)'],
+          ['Jiarui Yang', 'Ops 运维架构师（评审高可用与监控可观测性）'],
+          ['Jacky Zhong', 'Ops 业务分析师（本次架构全景讲解人）'],
+          ['Ruby Yang / Lucy', 'Corp BA & L1.5 一线半生产运维支持']
         ]
       }
     ];
 
-    const PEER_ORG = [
-      { domain: 'Digital', owner: 'James Chen', color: 'var(--ext)', bg: 'var(--ext-bg)', members: [['EC Channels', 'Tmall, JD, PDD, Douyin, Red Book, WeChat, Web'], ['OMS & Sample Portal', 'Order lock, payment check, CRM']] },
-      { domain: 'Retail', owner: 'Jany Li', color: 'var(--ext)', bg: 'var(--ext-bg)', members: [['Xstore & MyLulu', 'Store POS (C/S) & Clienteling'], ['Xcenter & UCS', 'POS BFF & Retail-Omni Bridge']] },
-      { domain: 'Engineering D', owner: 'Ian Wang', color: 'var(--ext)', bg: 'var(--ext-bg)', members: [['Eric Li', 'Order Hub (Retail/EC Poslog Bus)'], ['Linda / Guo Pengchao', 'DevOps (AliCloud, Tencent, ServiceNow)'], ['Ken Chen', 'QA (SIT, TUAT, Performance)']] },
-      { domain: 'Data / Arch / PMO', owner: 'Cross-Team Leads', color: 'var(--ext)', bg: 'var(--ext-bg)', members: [['Kano', 'Data Lake / Azure Databricks / Guanyuan BI'], ['David Du', 'China Chief Architect'], ['Roberta Cheng', 'PMO / EHC']] }
+    const ORG_PEERS = [
+      {
+        title: 'Digital 电商数字团队', owner: '负责人：James Chen', color: 'var(--ext)',
+        apps: '与 Charley 交界点：OMS 锁单 2 小时后把履约单传给 OFP；接收 SSSE 算出的虚拟共享库存；Sample Portal 样衣单传给菜鸟样衣仓',
+        members: [['天猫/京东/抖音/微信/官网', '全渠道消费者触点'], ['OMS & Sample Portal & CRM', '订单中心、样衣申请门户、会员中心']]
+      },
+      {
+        title: 'Retail 门店零售技术团队', owner: '负责人：Jany Li', color: 'var(--ext)',
+        apps: '与 Charley 交界点：接收 Price Portal 门店变价；通过 Xstore → Xcenter → UCS 把门店实时卖货扣库存同步给 OFP，销售流水同步给 Order Hub',
+        members: [['Xstore (POS) & MyLulu', '门店收银机 (C/S架构) 与导购端'], ['Xcenter & UCS & Label Print', '零售中台网关与价签打印']]
+      },
+      {
+        title: 'Engineering D 工程与云基础设施', owner: '负责人：Ian Wang', color: 'var(--ext)',
+        apps: '与 Charley 交界点：Order Hub 汇总销售流水回传全球 RMS；DevOps 管阿里云/腾讯云与变更；QA 把控 SIT/TUAT/性能压测',
+        members: [['Eric Li', 'Order Hub 全渠道订单总线负责人'], ['Linda / 郭鹏超', 'DevOps 云基础设施与 ServiceNow'], ['Ken Chen', 'QA 质量测试团队负责人']]
+      },
+      {
+        title: '数据湖 / 总架构 / PMO 治理', owner: '跨部门治理负责人', color: 'var(--ext)',
+        apps: '核心铁律：架构先过 Yuzong Deng 再过 David Du；所有看数报表必须走 Kano 的数据湖 + 观远 BI，严禁直连业务生产库',
+        members: [['Kano', 'Data Lake (Databricks) & 观远 BI 负责人'], ['David Du', '中国区总架构师 (Chief Architect)'], ['Roberta Cheng', 'PMO 项目管理办公室 & EHC']]
+      }
     ];
 
-    const LANE_CONFIG = [
-      { key: 'omni', title: 'Omni Domain · Alice Lang', owner: 'OFP · Omni Portal · ISS · Transport', color: 'var(--omni)' },
-      { key: 'sc', title: 'Supply Chain & MDM · Aki Zhu', owner: 'MDM · Price Portal · SSSE · Capacity · DC Priority', color: 'var(--sc)' },
-      { key: 'product', title: 'Product / MP&A · Min Yang', owner: 'Preseason · APS · DC to Store · Pullback · S2S', color: 'var(--product)' },
-      { key: 'corp', title: 'Corp Domain · Lina Qi', owner: 'Helios · BestSign · Kingdee · Legal Hub · RPA', color: 'var(--corp)' },
-      { key: 'ops', title: 'Ops Governance · Ryan Xu', owner: 'Handover Gate · L1.5 / L2 Production Support', color: 'var(--ops)' },
-      { key: 'external', title: 'Cross-Team, Global & 3P Ecosystem', owner: 'Digital · Retail · Eng D · Data · Global Azure · 3P', color: 'var(--ext)' }
-    ];
-
+    // State
     let selectedId = 'ofp';
-    let activeDomain = 'all';
-    let searchTerm = '';
+    let lineMode = 'selected'; // 'selected' | 'portals' | 'all'
 
-    // Tab switching
-    document.querySelectorAll('.nav-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-      });
-    });
+    const sysMap = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
 
-    function getRelations(id) {
-      const up = LINKS.filter(l => l.to === id);
-      const down = LINKS.filter(l => l.from === id);
-      return { up, down };
-    }
+    // 1. Render System Cards into Zones
+    function renderZones() {
+      const zones = ['zone-global', 'zone-frontend', 'zone-sc', 'zone-omni', 'zone-product', 'zone-3p', 'zone-corp', 'zone-foundation'];
+      zones.forEach(z => { document.getElementById(z).innerHTML = ''; });
 
-    function renderMap() {
-      const container = document.getElementById('lanes-container');
-      const { up, down } = selectedId ? getRelations(selectedId) : { up: [], down: [] };
-      const upIds = new Set(up.map(l => l.from));
-      const downIds = new Set(down.map(l => l.to));
+      const upLinks = selectedId ? LINKS.filter(l => l.to === selectedId) : [];
+      const downLinks = selectedId ? LINKS.filter(l => l.from === selectedId) : [];
+      const upSet = new Set(upLinks.map(l => l.from));
+      const downSet = new Set(downLinks.map(l => l.to));
 
-      container.innerHTML = '';
-      LANE_CONFIG.forEach(lane => {
-        if (activeDomain !== 'all' && activeDomain !== lane.key) return;
-        const nodes = SYSTEMS.filter(s => s.domain === lane.key && (!searchTerm || (s.name + s.short + s.owner).toLowerCase().includes(searchTerm)));
-        if (!nodes.length) return;
+      SYSTEMS.forEach(sys => {
+        const container = document.getElementById(sys.zone);
+        if (!container) return;
 
-        const laneEl = document.createElement('div');
-        laneEl.className = 'domain-lane';
-        laneEl.innerHTML = `
-          <div class="lane-header">
-            <div class="lane-title"><span class="dot" style="background:${lane.color}"></span>${lane.title}</div>
-            <div class="lane-owner">${lane.owner}</div>
-          </div>
-          <div class="node-grid"></div>
-        `;
-        const grid = laneEl.querySelector('.node-grid');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'node-' + sys.id;
+        btn.className = 'node-card' + (sys.isHub ? ' hub-core' : '');
 
-        nodes.forEach(sys => {
-          const btn = document.createElement('button');
-          btn.className = 'sys-node';
-          let badge = '';
-          if (selectedId) {
-            if (sys.id === selectedId) {
-              btn.classList.add('selected');
-              badge = '<span class="rel-badge sel">Selected</span>';
-            } else if (upIds.has(sys.id)) {
-              btn.classList.add('upstream');
-              badge = '<span class="rel-badge up">Input</span>';
-            } else if (downIds.has(sys.id)) {
-              btn.classList.add('downstream');
-              badge = '<span class="rel-badge down">Output</span>';
-            } else {
-              btn.classList.add('dimmed');
-            }
+        const kindClass = sys.kind === 'portal' ? 'kind-portal' : sys.kind === 'core' ? 'kind-core' : sys.kind === 'engine' ? 'kind-engine' : 'kind-ext';
+
+        let stateBadge = '';
+        if (selectedId) {
+          if (sys.id === selectedId) {
+            btn.classList.add('is-selected');
+            stateBadge = '<span class="state-tag sel">当前选中</span>';
+          } else if (upSet.has(sys.id) && downSet.has(sys.id)) {
+            btn.classList.add('is-up');
+            stateBadge = '<span class="state-tag up">双向交互 ⇄</span>';
+          } else if (upSet.has(sys.id)) {
+            btn.classList.add('is-up');
+            stateBadge = '<span class="state-tag up">上游输入 📥</span>';
+          } else if (downSet.has(sys.id)) {
+            btn.classList.add('is-down');
+            stateBadge = '<span class="state-tag down">下游输出 📤</span>';
+          } else if (lineMode === 'selected') {
+            btn.classList.add('is-dimmed');
           }
-          btn.innerHTML = `${badge}<div class="sys-node-name">${sys.name}</div><div class="sys-node-sub">${sys.short}</div>`;
-          btn.addEventListener('click', () => {
-            selectedId = sys.id;
-            renderMap();
-            renderInspector();
-          });
-          grid.appendChild(btn);
+        }
+
+        btn.innerHTML = `
+          ${stateBadge}
+          <span class="node-kind ${kindClass}">${sys.kindLabel}</span>
+          <div class="node-cn">${sys.cn}</div>
+          <div class="node-en">${sys.en}</div>
+          <div class="node-brief">${sys.brief}</div>
+        `;
+
+        btn.addEventListener('click', () => {
+          selectedId = sys.id;
+          updateAllVisuals();
         });
 
-        container.appendChild(laneEl);
+        container.appendChild(btn);
       });
     }
 
+    // 2. Draw SVG Curved Connector Lines & Floating Chinese Data Labels
+    function drawSvgLines() {
+      const board = document.getElementById('diagram-board');
+      const svgGroup = document.getElementById('svg-lines-group');
+      const labelsLayer = document.getElementById('line-labels-layer');
+      if (!board || board.offsetParent === null) return;
+
+      svgGroup.innerHTML = '';
+      labelsLayer.innerHTML = '';
+
+      const boardRect = board.getBoundingClientRect();
+
+      function getAnchorPair(fromEl, toEl) {
+        const r1 = fromEl.getBoundingClientRect();
+        const r2 = toEl.getBoundingClientRect();
+
+        const c1 = {
+          cx: r1.left - boardRect.left + r1.width / 2,
+          cy: r1.top - boardRect.top + r1.height / 2,
+          top: r1.top - boardRect.top,
+          bottom: r1.bottom - boardRect.top,
+          left: r1.left - boardRect.left,
+          right: r1.right - boardRect.left
+        };
+        const c2 = {
+          cx: r2.left - boardRect.left + r2.width / 2,
+          cy: r2.top - boardRect.top + r2.height / 2,
+          top: r2.top - boardRect.top,
+          bottom: r2.bottom - boardRect.top,
+          left: r2.left - boardRect.left,
+          right: r2.right - boardRect.left
+        };
+
+        const dx = c2.cx - c1.cx;
+        const dy = c2.cy - c1.cy;
+
+        let x1, y1, x2, y2, d;
+        if (Math.abs(dy) > Math.abs(dx) * 0.55) {
+          // Vertical connection
+          if (dy > 0) {
+            x1 = c1.cx; y1 = c1.bottom;
+            x2 = c2.cx; y2 = c2.top;
+          } else {
+            x1 = c1.cx; y1 = c1.top;
+            x2 = c2.cx; y2 = c2.bottom;
+          }
+          const midY = (y1 + y2) / 2;
+          d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+          return { d, mx: (x1 + x2) / 2, my: midY };
+        } else {
+          // Horizontal connection
+          if (dx > 0) {
+            x1 = c1.right; y1 = c1.cy;
+            x2 = c2.left; y2 = c2.cy;
+          } else {
+            x1 = c1.left; y1 = c1.cy;
+            x2 = c2.right; y2 = c2.cy;
+          }
+          const midX = (x1 + x2) / 2;
+          d = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
+          return { d, mx: midX, my: (y1 + y2) / 2 };
+        }
+      }
+
+      // Background lines if 'portals' or 'all'
+      if (lineMode === 'portals' || lineMode === 'all') {
+        const bgList = lineMode === 'portals' ? LINKS.filter(l => l.portalFlow) : LINKS;
+        bgList.forEach(link => {
+          if (selectedId && (link.from === selectedId || link.to === selectedId)) return;
+          const el1 = document.getElementById('node-' + link.from);
+          const el2 = document.getElementById('node-' + link.to);
+          if (!el1 || !el2) return;
+          const { d } = getAnchorPair(el1, el2);
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('class', lineMode === 'portals' ? 'flow-path-portal' : 'flow-path-bg');
+          path.setAttribute('marker-end', 'url(#arrow-gray)');
+          svgGroup.appendChild(path);
+        });
+      }
+
+      // Highlighted active lines + floating Chinese data pills for selected node
+      if (selectedId) {
+        const activeLinks = LINKS.filter(l => l.from === selectedId || l.to === selectedId);
+        activeLinks.forEach((link, idx) => {
+          const el1 = document.getElementById('node-' + link.from);
+          const el2 = document.getElementById('node-' + link.to);
+          if (!el1 || !el2) return;
+
+          const isUpstream = link.to === selectedId;
+          const { d, mx, my } = getAnchorPair(el1, el2);
+
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('class', isUpstream ? 'flow-path-up' : 'flow-path-down');
+          path.setAttribute('marker-end', isUpstream ? 'url(#arrow-up)' : 'url(#arrow-down)');
+          svgGroup.appendChild(path);
+
+          // Floating Chinese data payload badge right on the curve midpoint
+          const pill = document.createElement('div');
+          pill.className = 'edge-pill ' + (isUpstream ? 'up' : 'down');
+          // Slight vertical stagger if bidirectional pair exists
+          const hasReverse = activeLinks.some((o, oIdx) => oIdx < idx && o.from === link.to && o.to === link.from);
+          const offsetY = hasReverse ? 16 : 0;
+          pill.style.left = mx + 'px';
+          pill.style.top = (my + offsetY) + 'px';
+          const shortText = link.label.length > 19 ? link.label.slice(0, 19) + '…' : link.label;
+          pill.textContent = (isUpstream ? '📥 ' : '📤 ') + shortText;
+          pill.title = link.label;
+          labelsLayer.appendChild(pill);
+        });
+      }
+    }
+
+    // 3. Render Right-hand Chinese Detail Inspector
     function renderInspector() {
-      const sys = SYSTEMS.find(s => s.id === selectedId);
-      if (!sys) return;
-      document.getElementById('ins-title').textContent = sys.name;
+      const sys = sysMap[selectedId];
+      if (!sys) {
+        document.getElementById('ins-cn').textContent = '未选中节点（点击左侧任意系统查看）';
+        document.getElementById('ins-en').textContent = 'Click any card on the canvas';
+        document.getElementById('ins-desc').textContent = '点击左侧架构图中的任意 Portal、中台或计算引擎，即可在此查看它的中文业务定位，以及每一条上游输入和下游输出的具体数据内容。';
+        document.getElementById('ins-domain').textContent = '-';
+        document.getElementById('ins-owner').textContent = '-';
+        document.getElementById('ins-up-list').innerHTML = '';
+        document.getElementById('ins-down-list').innerHTML = '';
+        return;
+      }
+
+      const kindClass = sys.kind === 'portal' ? 'kind-portal' : sys.kind === 'core' ? 'kind-core' : sys.kind === 'engine' ? 'kind-engine' : 'kind-ext';
+      document.getElementById('ins-badges').innerHTML = `<span class="node-kind ${kindClass}">${sys.kindLabel}</span>`;
+      document.getElementById('ins-cn').textContent = sys.cn;
+      document.getElementById('ins-en').textContent = sys.en;
       document.getElementById('ins-desc').textContent = sys.desc;
-      document.getElementById('ins-meta').style.display = 'grid';
-      document.getElementById('ins-domain').textContent = sys.domainLabel;
+      document.getElementById('ins-domain').textContent = sys.domain;
       document.getElementById('ins-owner').textContent = sys.owner;
-      document.getElementById('ins-type').textContent = sys.type;
-      document.getElementById('ins-team').textContent = sys.team;
 
-      const { up, down } = getRelations(sys.id);
-      const upWrap = document.getElementById('ins-up-wrap');
-      const downWrap = document.getElementById('ins-down-wrap');
-      const upEl = document.getElementById('ins-up');
-      const downEl = document.getElementById('ins-down');
+      const ups = LINKS.filter(l => l.to === sys.id);
+      const downs = LINKS.filter(l => l.from === sys.id);
 
-      upEl.innerHTML = '';
-      downEl.innerHTML = '';
-      upWrap.style.display = up.length ? 'block' : 'none';
-      downWrap.style.display = down.length ? 'block' : 'none';
+      document.getElementById('ins-up-count').textContent = `(${ups.length} 条)`;
+      document.getElementById('ins-down-count').textContent = `(${downs.length} 条)`;
 
-      up.forEach(l => {
-        const src = SYSTEMS.find(s => s.id === l.from);
+      const upList = document.getElementById('ins-up-list');
+      upList.innerHTML = ups.length ? '' : '<div style="font-size:12px;color:var(--text-muted)">作为源头系统，无内部上游输入</div>';
+      ups.forEach(l => {
+        const src = sysMap[l.from];
         if (!src) return;
-        const div = document.createElement('div');
-        div.className = 'conn-item';
-        div.innerHTML = `<div class="conn-item-head"><span>← ${src.name}</span><span style="color:#2563EB;font-size:11px;">Inspect</span></div><div class="conn-item-note">${l.note}</div>`;
-        div.addEventListener('click', () => { selectedId = src.id; renderMap(); renderInspector(); });
-        upEl.appendChild(div);
+        const card = document.createElement('div');
+        card.className = 'flow-rel-card up-border';
+        card.innerHTML = `
+          <div class="rel-target">
+            <span>← 来自：${src.cn}</span>
+            <span class="rel-freq">${l.freq}</span>
+          </div>
+          <div class="rel-payload">传输内容：<strong>${l.label}</strong></div>
+        `;
+        card.addEventListener('click', () => { selectedId = src.id; updateAllVisuals(); });
+        upList.appendChild(card);
       });
 
-      down.forEach(l => {
-        const dst = SYSTEMS.find(s => s.id === l.to);
+      const downList = document.getElementById('ins-down-list');
+      downList.innerHTML = downs.length ? '' : '<div style="font-size:12px;color:var(--text-muted)">作为终点系统（如BI看板/归档），无下游输出</div>';
+      downs.forEach(l => {
+        const dst = sysMap[l.to];
         if (!dst) return;
-        const div = document.createElement('div');
-        div.className = 'conn-item';
-        div.innerHTML = `<div class="conn-item-head"><span>→ ${dst.name}</span><span style="color:#059669;font-size:11px;">Inspect</span></div><div class="conn-item-note">${l.note}</div>`;
-        div.addEventListener('click', () => { selectedId = dst.id; renderMap(); renderInspector(); });
-        downEl.appendChild(div);
+        const card = document.createElement('div');
+        card.className = 'flow-rel-card down-border';
+        card.innerHTML = `
+          <div class="rel-target">
+            <span>→ 发往：${dst.cn}</span>
+            <span class="rel-freq">${l.freq}</span>
+          </div>
+          <div class="rel-payload">传输内容：<strong>${l.label}</strong></div>
+        `;
+        card.addEventListener('click', () => { selectedId = dst.id; updateAllVisuals(); });
+        downList.appendChild(card);
       });
     }
 
-    document.querySelectorAll('#domain-filters .filter-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        document.querySelectorAll('#domain-filters .filter-pill').forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        activeDomain = pill.dataset.domain;
-        renderMap();
-      });
-    });
+    function updateAllVisuals() {
+      renderZones();
+      renderInspector();
+      requestAnimationFrame(drawSvgLines);
+    }
 
-    document.getElementById('map-search').addEventListener('input', e => {
-      searchTerm = e.target.value.trim().toLowerCase();
-      renderMap();
-    });
-
-    document.getElementById('clear-selection').addEventListener('click', () => {
-      selectedId = null;
-      renderMap();
-    });
-
-    // Flows
-    let activeFlowId = FLOWS[0].id;
-    function renderFlows() {
-      const menu = document.getElementById('flow-menu');
-      const detail = document.getElementById('flow-detail');
-      menu.innerHTML = '';
-      FLOWS.forEach(f => {
-        const btn = document.createElement('button');
-        btn.className = 'flow-btn' + (f.id === activeFlowId ? ' active' : '');
-        btn.innerHTML = `<div class="flow-btn-num">${f.num}</div><div class="flow-btn-title">${f.title}</div><div class="flow-btn-sub">${f.sub}</div>`;
-        btn.addEventListener('click', () => { activeFlowId = f.id; renderFlows(); });
-        menu.appendChild(btn);
-      });
-
-      const cur = FLOWS.find(f => f.id === activeFlowId);
-      detail.innerHTML = `
-        <div style="font-size:11px;font-weight:700;color:var(--lulu-red);text-transform:uppercase;letter-spacing:0.06em;">${cur.num}</div>
-        <h2 style="font-size:22px;margin:4px 0 8px;">${cur.title}</h2>
-        <p style="font-size:13.5px;color:var(--text-secondary);">${cur.summary}</p>
-        <div class="flow-steps">
-          ${cur.steps.map((st, idx) => `
-            <div class="flow-step">
-              <div class="step-num">${idx + 1}</div>
-              <div>
-                <div class="step-route">${st.route.replace(/→/g, '<span class="arrow">→</span>')}</div>
-                <div class="step-desc">${st.desc}</div>
-                <div class="step-tags">${st.tags.map(t => `<span class="step-tag">${t}</span>`).join('')}</div>
-              </div>
+    // 4. Render Tab 2: Portal-to-Portal Chains
+    function renderPortalChains() {
+      const wrap = document.getElementById('portal-chains-container');
+      wrap.innerHTML = PORTAL_CHAINS.map(chain => `
+        <div class="chain-section">
+          <div class="chain-head">
+            <div>
+              <div class="chain-title">${chain.title}</div>
+              <div class="chain-sub">${chain.sub}</div>
             </div>
-          `).join('')}
+          </div>
+          <div class="portal-hop-list">
+            ${chain.hops.map(h => {
+              const s1 = sysMap[h.fromId] || { cn: h.fromId, en: '', domain: '' };
+              const s2 = h.toId === 'datalake' && h.fromId === 'datalake'
+                ? { cn: '观远 BI 报表门户', en: 'Guanyuan BI Portal', domain: 'Data 报表门户' }
+                : (sysMap[h.toId] || { cn: h.toId, en: '', domain: '' });
+              return `
+                <div class="hop-row">
+                  <div class="hop-box" data-jump="${h.fromId}">
+                    <div class="hop-box-title">${s1.cn}</div>
+                    <div class="hop-box-sub">${s1.en} · ${s1.domain}</div>
+                  </div>
+                  <div class="hop-arrow-mid">
+                    <div class="hop-data-pill">${h.data}</div>
+                    <div class="hop-line">────── 触发机制：${h.timing} ──────▶</div>
+                  </div>
+                  <div class="hop-box" data-jump="${h.toId}">
+                    <div class="hop-box-title">${s2.cn}</div>
+                    <div class="hop-box-sub">${s2.en} · ${s2.domain}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
         </div>
-      `;
+      `).join('');
+
+      wrap.querySelectorAll('[data-jump]').forEach(box => {
+        box.addEventListener('click', () => {
+          selectedId = box.dataset.jump;
+          activateTab(document.getElementById('tabbtn-canvas'));
+          updateAllVisuals();
+        });
+      });
     }
 
-    // Org
+    // 5. Render Tab 3: Org Cards
     function renderOrg() {
-      const renderCards = (list, elId) => {
-        const el = document.getElementById(elId);
-        el.innerHTML = list.map(c => `
+      const renderGroup = (arr, id) => {
+        document.getElementById(id).innerHTML = arr.map(g => `
           <div class="org-card">
-            <div class="org-head">
-              <div>
-                <div class="org-domain" style="color:${c.color}">${c.domain}</div>
-                <div class="org-owner">${c.owner}</div>
-              </div>
+            <div class="org-card-head">
+              <div class="org-card-title" style="color:${g.color}">${g.title}</div>
+              <div class="org-card-owner">${g.owner}</div>
             </div>
-            <div class="org-members">
-              ${c.members.map(m => `<div class="member-row"><strong>${m[0]}</strong><span class="member-role">${m[1]}</span></div>`).join('')}
+            <div class="org-Apps">${g.apps}</div>
+            <div class="member-list">
+              ${g.members.map(m => `<div class="member-item"><strong>${m[0]}</strong><span style="color:var(--text-muted);font-size:11.5px;text-align:right">${m[1]}</span></div>`).join('')}
             </div>
           </div>
         `).join('');
       };
-      renderCards(CHARLEY_ORG, 'charley-org-grid');
-      renderCards(PEER_ORG, 'peer-org-grid');
+      renderGroup(ORG_CHARLEY, 'org-charley');
+      renderGroup(ORG_PEERS, 'org-peers');
     }
 
-    // Matrix
-    function renderMatrix(query = '') {
-      const tbody = document.getElementById('matrix-body');
-      const q = query.trim().toLowerCase();
-      const rows = SYSTEMS.filter(s => !q || (s.name + s.domainLabel + s.owner + s.desc).toLowerCase().includes(q));
-      tbody.innerHTML = rows.map(s => {
-        const { up, down } = getRelations(s.id);
-        const upTxt = up.map(l => SYSTEMS.find(x => x.id === l.from)?.name).filter(Boolean).join(', ') || '—';
-        const downTxt = down.map(l => SYSTEMS.find(x => x.id === l.to)?.name).filter(Boolean).join(', ') || '—';
+    // 6. Render Tab 4: Searchable Full Matrix Table
+    function renderTable(kw = '') {
+      const q = kw.trim().toLowerCase();
+      const tbody = document.getElementById('matrix-tbody');
+
+      const filtered = SYSTEMS.filter(s => {
+        if (!q) return true;
+        const ups = LINKS.filter(l => l.to === s.id).map(l => l.label + (sysMap[l.from]?.cn || '')).join(' ');
+        const downs = LINKS.filter(l => l.from === s.id).map(l => l.label + (sysMap[l.to]?.cn || '')).join(' ');
+        return (s.cn + s.en + s.domain + s.owner + s.desc + ups + downs).toLowerCase().includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(s => {
+        const ups = LINKS.filter(l => l.to === s.id).map(l => `<div>• <b>${sysMap[l.from]?.cn}</b>：${l.label}</div>`).join('') || '—';
+        const downs = LINKS.filter(l => l.from === s.id).map(l => `<div>• <b>${sysMap[l.to]?.cn}</b>：${l.label}</div>`).join('') || '—';
         return `
           <tr>
-            <td><strong style="color:var(--text)">${s.name}</strong><div style="font-size:11px;color:var(--text-muted)">${s.type}</div></td>
-            <td><span class="badge" style="background:var(--surface-muted);color:var(--text)">${s.domainLabel}</span></td>
-            <td>${s.owner}</td>
-            <td>${upTxt}</td>
-            <td>${downTxt}</td>
+            <th scope="row">
+              <div style="font-weight:700;color:var(--text)">${s.cn}</div>
+              <div style="font-size:11px;color:var(--text-muted)" class="en-font">${s.en}</div>
+            </th>
+            <td><div><b>${s.domain}</b></div><div style="font-size:11.5px;color:var(--text-muted)">${s.owner}</div></td>
+            <td>${s.kindLabel}</td>
+            <td>${ups}</td>
+            <td>${downs}</td>
             <td>${s.desc}</td>
           </tr>
         `;
       }).join('');
     }
 
-    document.getElementById('matrix-search').addEventListener('input', e => renderMatrix(e.target.value));
+    // Accessible Tabs Controller (with hidden="until-found" beforematch support)
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
 
-    document.getElementById('kpi-systems').textContent = SYSTEMS.length;
-    document.getElementById('kpi-links').textContent = LINKS.length;
+    function activateTab(selectedTab) {
+      tabs.forEach(t => {
+        const isSel = t === selectedTab;
+        t.setAttribute('aria-selected', String(isSel));
+        const panel = document.getElementById(t.dataset.target);
+        if (isSel) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+        }
+      });
+      selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (selectedTab.id === 'tabbtn-canvas') {
+        requestAnimationFrame(drawSvgLines);
+      }
+    }
 
-    renderMap();
-    renderInspector();
-    renderFlows();
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          next.focus();
+          activateTab(next);
+        }
+      });
+    });
+
+    panels.forEach(panel => {
+      panel.addEventListener('beforematch', () => {
+        const tab = tabs.find(t => t.dataset.target === panel.id);
+        if (tab) activateTab(tab);
+      });
+    });
+
+    // Controls bindings
+    document.querySelectorAll('#line-mode-btns [data-linemode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#line-mode-btns [data-linemode]').forEach(b => b.classList.remove('red-active', 'active'));
+        btn.classList.add('red-active');
+        lineMode = btn.dataset.linemode;
+        updateAllVisuals();
+      });
+    });
+
+    document.getElementById('btn-clear-sel').addEventListener('click', () => {
+      selectedId = null;
+      if (lineMode === 'selected') lineMode = 'portals';
+      document.querySelectorAll('#line-mode-btns [data-linemode]').forEach(b => {
+        b.classList.toggle('red-active', b.dataset.linemode === lineMode);
+      });
+      updateAllVisuals();
+    });
+
+    document.querySelectorAll('#quick-focus-btns [data-focus]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedId = btn.dataset.focus;
+        updateAllVisuals();
+      });
+    });
+
+    document.getElementById('table-search').addEventListener('input', e => renderTable(e.target.value));
+    window.addEventListener('resize', () => requestAnimationFrame(drawSvgLines));
+
+    // Init
+    updateAllVisuals();
+    renderPortalChains();
     renderOrg();
-    renderMatrix();
+    renderTable();
   </script>
 </body>
 </html>
